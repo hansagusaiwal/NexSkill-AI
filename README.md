@@ -6,7 +6,6 @@
 
 Turn your résumé into a personalized learning roadmap, identify skill gaps, and prepare for your next technical interview.
 
-![Version](https://img.shields.io/badge/version-3.0-10B981?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
@@ -20,7 +19,7 @@ Turn your résumé into a personalized learning roadmap, identify skill gaps, an
 [Features](#features) • [Screenshots](#screenshots) • [Architecture](#system-architecture) • [Machine Learning](#machine-learning) • [Installation](#getting-started) • [Documentation](#documentation)
 
 <!-- Uncomment after deployment and replace the URL -->
-<!-- [Live Demo](https://your-project.vercel.app) -->
+[Live Demo](http://nex-skill-ai.vercel.app/)
 
 </div>
 
