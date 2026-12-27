@@ -228,7 +228,7 @@ Generate downloadable PDF reports containing:
 - Google account linking
 - User profile preferences
 
-The hosted portfolio edition restricts access to invited Google accounts. Local development supports both authentication methods.
+The hosted edition defaults to invited Google accounts. Set `NEXSKILL_PUBLIC_LOGIN=1` for open registration with email/password and Google. Local development supports both methods.
 
 ---
 
@@ -828,7 +828,8 @@ The application includes configuration for a Vercel-hosted portfolio edition wit
 | `DATABASE_URL` | PostgreSQL connection string |
 | `NEXSKILL_SECRET` | Application session signing key |
 | `FIREBASE_WEB_JSON` | Firebase web application configuration |
-| `ALLOWED_EMAILS` | Invited Google account addresses |
+| `ALLOWED_EMAILS` | Invited Google addresses for private mode |
+| `NEXSKILL_PUBLIC_LOGIN` | Set to 1 for public sign-up and sign-in |
 
 ### Deployment Steps
 
@@ -855,7 +856,7 @@ The application includes the following safeguards:
 - Account-specific report access
 - Session-based authentication
 - File type and upload size restrictions
-- Restricted hosted account access
+- Optional invitation controls and public sign-in rate limits
 - Sensitive-file exclusions
 - Git credential pattern checking
 - Report deletion functionality
@@ -937,7 +938,7 @@ The local application uses SQLite for development. The hosted edition introduces
 - The mentor provides structured guidance through supported intents.
 - Interview evaluation cannot guarantee technical correctness.
 - Company-specific recommendations depend on user-provided information.
-- The hosted edition is designed for restricted portfolio demonstrations.
+- Public email registrations have no email verification or password recovery. Use sample data for demonstrations.
 
 ---
 

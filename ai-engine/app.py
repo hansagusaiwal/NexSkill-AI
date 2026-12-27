@@ -14,9 +14,11 @@ from services.interview import questions, evaluate
 
 ROOT = Path(__file__).resolve().parent
 HOSTED = os.getenv("NEXSKILL_HOSTED") == "1" or os.getenv("VERCEL") == "1"
+PUBLIC_LOGIN = HOSTED and os.getenv("NEXSKILL_PUBLIC_LOGIN") == "1"
+INVITE_ONLY = HOSTED and not PUBLIC_LOGIN
 ALLOWED = {v.strip().lower() for v in os.getenv("ALLOWED_EMAILS","").split(",") if v.strip()}
 if HOSTED:
-    from services.cloud import Database
+    from services.cloud import Database, limit_auth
 app = Flask(
     __name__, static_folder=str(ROOT.parent / "public"), static_url_path=""
 )
@@ -64,12 +66,16 @@ def close(_):
 @app.before_request
 def guard():
     if HOSTED and request.path.startswith("/api/"):
-        if not (len(app.secret_key or "") >= 32 and ALLOWED and google_login.config()
+        if not (len(app.secret_key or "") >= 32 and (PUBLIC_LOGIN or ALLOWED) and google_login.config()
                 and os.getenv("DATABASE_URL")):
             abort(503, "Configure Vercel production variables, then redeploy.")
-        if request.path in ("/api/login", "/api/register"):
+        if PUBLIC_LOGIN and request.method == "POST" and request.path in (
+            "/api/login", "/api/register", "/api/google"
+        ):
+            limit_auth(db(), app.secret_key)
+        if INVITE_ONLY and request.path in ("/api/login", "/api/register"):
             abort(403, "Use your invited Google account.")
-        if session.get("uid") and session.get("email") not in ALLOWED:
+        if INVITE_ONLY and session.get("uid") and session.get("email") not in ALLOWED:
             session.clear()
     if request.method != "GET" and request.headers.get("X-NexSkill") != "1":
         abort(403)
@@ -155,14 +161,20 @@ def login():
         abort(400, "Enter a valid email and a password of 8–200 characters.")
     if request.path.endswith("register"):
         name, role, minutes = profile()
-        try:
-            with db():
-                db().execute(
-                    "INSERT INTO users(name,email,password,goal,minutes) VALUES(?,?,?,?,?) RETURNING id",
-                    (name, email, generate_password_hash(password), role, minutes),
-                )
-        except sqlite3.IntegrityError:
-            abort(409, "This account already exists. Sign in instead.")
+        password_hash = generate_password_hash(password)
+        with db():
+            if HOSTED:
+                db().execute("SELECT pg_advisory_xact_lock(hashtext(?))", (email,))
+            created = db().execute(
+                "INSERT INTO users(name,email,password,goal,minutes) VALUES(?,?,?,?,?) "
+                "ON CONFLICT(email) DO NOTHING RETURNING id",
+                (name, email, password_hash, role, minutes),
+            ).fetchone()
+            if not created:
+                abort(409, "This account already exists. Sign in with your original method.")
+        session.clear()
+        session["uid"] = created["id"]
+        return state()
     user = db().execute("SELECT * FROM users WHERE email=?", (email,)).fetchone()
     if not user or not check_password_hash(user["password"], password):
         abort(401, "Incorrect email or password.")
@@ -178,7 +190,7 @@ def google():
         abort(503, "Configure firebase.web.json before using Google.")
     project = cfg["projectId"]
     uid, email, name = google_login.identity(field("token", 16000), project)
-    if HOSTED and email not in ALLOWED:
+    if INVITE_ONLY and email not in ALLOWED:
         abort(403, "This demo requires an invited Google account.")
     link = request.form.get("link") == "yes"
     if link and not session.get("uid"):
@@ -258,7 +270,7 @@ def state():
         .fetchone()
     )
     if not user:
-        return dict(hosted=HOSTED, roles=list(ROLES), user=None, firebase=google_login.config())
+        return dict(hosted=HOSTED, inviteOnly=INVITE_ONLY, roles=list(ROLES), user=None, firebase=google_login.config())
     history_query = """SELECT id,created,body::json->>'role' AS role,
     (body::json->>'coverage')::int AS coverage,body::json->>'company' AS company
     FROM reports WHERE owner=? ORDER BY id DESC"""
@@ -274,7 +286,7 @@ def state():
         db().execute("SELECT 1 FROM identities WHERE owner=?", (uid,)).fetchone()
     )
     return dict(
-        hosted=HOSTED, roles=list(ROLES),
+        hosted=HOSTED, inviteOnly=INVITE_ONLY, roles=list(ROLES),
         user=dict(user),
         history=history,
         linked=linked,

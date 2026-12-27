@@ -79,6 +79,7 @@ function ProfileFields({ data }) {
 }
 function Login({ data, act, google }) {
   const [register, set] = useState(true);
+  const invited = data.inviteOnly ?? data.hosted;
   return (
     <main className="welcome">
       <section className="hero">
@@ -112,7 +113,9 @@ function Login({ data, act, google }) {
         <small>
           <ShieldCheck size={18} />{" "}
           {data.hosted
-            ? "Private demo · Google sign-in"
+            ? invited
+              ? "Private demo · Google sign-in"
+              : "Email or Google sign-in"
             : "Local résumé analysis · Optional Google login"}
         </small>
       </section>
@@ -121,7 +124,7 @@ function Login({ data, act, google }) {
           className="panel"
           onSubmit={(e) => act(e, register ? "register" : "login")}
         >
-          {!data.hosted && (
+          {!invited && (
             <>
               <div className="switch">
                 {["Create account", "Sign in"].map((v, i) => (
@@ -138,7 +141,7 @@ function Login({ data, act, google }) {
               <h2>{register ? "Set up your workspace" : "Welcome back"}</h2>
             </>
           )}
-          {data.hosted && (
+          {invited && (
             <>
               <h2>Invited accounts only</h2>
               <p>
@@ -158,9 +161,9 @@ function Login({ data, act, google }) {
           {!data.firebase && (
             <small>Google setup pending · See docs/GOOGLE.md</small>
           )}
-          {!data.hosted && (
+          {!invited && (
             <>
-              <p>Or use a local email and password</p>
+              <p>Or use your email and password</p>
               {register && <ProfileFields data={data} />}
               <label>
                 Email
@@ -189,6 +192,12 @@ function Login({ data, act, google }) {
                 <ArrowRight size={18} />
               </button>
             </>
+          )}
+          {data.hosted && !invited && (
+            <small>
+              Reports, extracted résumé text, chats and practice answers are
+              stored online. Delete reports in History.
+            </small>
           )}
         </form>
       </section>
@@ -345,7 +354,13 @@ function App() {
               <b>{u.name[0].toUpperCase()}</b>
               <div>
                 {u.name}
-                <small>{data.linked ? "Google linked" : "Local account"}</small>
+                <small>
+                  {data.linked
+                    ? "Google linked"
+                    : data.hosted
+                      ? "Email account"
+                      : "Local account"}
+                </small>
               </div>
               <button
                 title="Sign out"

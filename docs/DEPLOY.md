@@ -1,3 +1,11 @@
+# Vercel login modes
+
+The default deployment instructions below cover invitation-only mode. For public sign-up set NEXSKILL_PUBLIC_LOGIN to 1 in Vercel Production and redeploy. This enables email/password and verified Google sign-in for everyone, overrides ALLOWED_EMAILS, and keeps the same Neon database. Set it to 0 and redeploy to require invited Google accounts again. Keep the private allowlist configured for this fallback.
+
+Google users should continue with Google. Existing password users can link Google in Settings after signing in. Password accounts use hashed passwords in Neon. Email ownership verification and password resets are not included. Use sample data. Local SQLite history stays local.
+
+Public mode creates public.nexskill_login_limits on the first authentication attempt using the existing Neon role, which needs CREATE permission. Authentication is limited to 20 attempts per IP per five minutes. Test new registration, logout, password sign-in and Google. Before sharing broadly, add upload quotas, isolated PDF processing and a privacy policy.
+
 # Private portfolio demo on Vercel
 
 The hosted copy accepts only the Google addresses you invite. Local mode retains email/password and optional Google sign-in. Local workspaces and the hosted database are independent. Never upload your SQLite database. Use fictional data for demos. Hosting providers process uploads and store extracted text, account details, reports, chats and practice answers. Deleting a report removes its activity in the app. Account details remain. Provider backups can retain data.
