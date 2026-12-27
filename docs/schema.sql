@@ -1,0 +1,21 @@
+-- Run once in a new, dedicated Neon database.
+BEGIN;
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name TEXT NOT NULL, email TEXT UNIQUE NOT NULL, password TEXT NOT NULL,
+  goal TEXT NOT NULL, minutes INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS identities (
+  project TEXT, uid TEXT, owner INTEGER UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+  PRIMARY KEY(project, uid)
+);
+CREATE TABLE IF NOT EXISTS reports (
+  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  owner INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  created TEXT, body TEXT, done TEXT DEFAULT '{}', chat TEXT DEFAULT '[]'
+);
+CREATE INDEX IF NOT EXISTS reports_owner_id ON reports(owner,id DESC);
+CREATE TABLE IF NOT EXISTS activity (
+  report_id INTEGER PRIMARY KEY REFERENCES reports(id) ON DELETE CASCADE, payload TEXT
+);
+COMMIT;

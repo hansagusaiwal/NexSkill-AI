@@ -1,0 +1,377 @@
+soc,task_id,text,family
+15-1212.00,5314,"Develop plans to safeguard computer files against accidental or unauthorized modification, destruction, or disclosure and to meet emergency data processing needs.",Information security
+15-1212.00,5316,Monitor current reports of computer viruses to determine when to update virus protection systems.,Information security
+15-1212.00,5321,Encrypt data transmissions and erect firewalls to conceal confidential information as it is being transmitted and to keep out tainted digital transfers.,Information security
+15-1212.00,5320,Perform risk assessments and execute tests of data processing system to ensure functioning of data processing activities and security measures.,Information security
+15-1212.00,5317,"Modify computer security files to incorporate new software, correct errors, or change individual access status.",Information security
+15-1212.00,5323,Review violations of computer security procedures and discuss procedures with violators to ensure violations are not repeated.,Information security
+15-1212.00,5322,"Document computer security and emergency measures policies, procedures, and tests.",Information security
+15-1212.00,5315,"Confer with users to discuss issues such as computer data access needs, security violations, and programming changes.",Information security
+15-1212.00,5319,Monitor use of data files and regulate access to safeguard information in computer files.,Information security
+15-1212.00,5318,Coordinate implementation of computer system plan with establishment personnel and outside vendors.,Information security
+15-1212.00,5313,Train users and promote security awareness to ensure system security and to improve server and network efficiency.,Information security
+15-1231.00,19004,Back up network data.,IT infrastructure
+15-1231.00,18991,Configure security settings or access permissions for groups or individuals.,IT infrastructure
+15-1231.00,19003,Analyze and report computer network security breaches or attempted breaches.,IT infrastructure
+15-1231.00,18995,"Identify the causes of networking problems, using diagnostic testing software and equipment.",IT infrastructure
+15-1231.00,18993,Document network support activities.,IT infrastructure
+15-1231.00,18992,Configure wide area network (WAN) or local area network (LAN) routers or related equipment.,IT infrastructure
+15-1231.00,18997,"Install network software, including security or firewall software.",IT infrastructure
+15-1231.00,19002,Troubleshoot network or connectivity problems for users or user groups.,IT infrastructure
+15-1231.00,19010,Provide telephone support related to networking or connectivity issues.,IT infrastructure
+15-1231.00,18994,"Evaluate local area network (LAN) or wide area network (WAN) performance data to ensure sufficient availability or speed, to identify network problems, or for disaster recovery purposes.",IT infrastructure
+15-1231.00,18989,"Analyze network data to determine network usage, disk space availability, or server function.",IT infrastructure
+15-1231.00,19000,Perform routine maintenance or standard repairs to networking components or equipment.,IT infrastructure
+15-1231.00,18990,"Configure and define parameters for installation or testing of local area network (LAN), wide area network (WAN), hubs, routers, switches, controllers, multiplexers, or related networking equipment.",IT infrastructure
+15-1231.00,18998,"Install new hardware or software systems or components, ensuring integration with existing network systems.",IT infrastructure
+15-1231.00,19001,"Test computer software or hardware, using standard diagnostic testing equipment and procedures.",IT infrastructure
+15-1231.00,18999,"Install or repair network cables, including fiber optic cables.",IT infrastructure
+15-1231.00,19009,"Monitor industry Web sites or publications for information about patches, releases, viruses, or potential problem identification.",IT infrastructure
+15-1231.00,19006,Create or update technical documentation for network installations or changes to existing installations.,IT infrastructure
+15-1231.00,19014,Train users in procedures related to network applications software or related systems.,IT infrastructure
+15-1231.00,19013,Test repaired items to ensure proper operation.,IT infrastructure
+15-1231.00,18996,Install and configure wireless networking equipment.,IT infrastructure
+15-1231.00,19008,Maintain logs of network activity.,IT infrastructure
+15-1231.00,19007,Document help desk requests and resolutions.,IT infrastructure
+15-1231.00,19011,Research hardware or software products to meet technical networking or security needs.,IT infrastructure
+15-1231.00,19005,"Create or revise user instructions, procedures, or manuals.",IT infrastructure
+15-1231.00,19012,Run monthly network reports.,IT infrastructure
+15-1241.00,18968,Develop disaster recovery plans.,IT infrastructure
+15-1241.00,18971,"Develop or recommend network security measures, such as firewalls, network security audits, or automated security probes.",IT infrastructure
+15-1241.00,18965,Develop and implement solutions for network problems.,IT infrastructure
+15-1241.00,18977,"Maintain networks by performing activities such as file addition, deletion, or backup.",IT infrastructure
+15-1241.00,18960,"Coordinate network operations, maintenance, repairs, or upgrades.",IT infrastructure
+15-1241.00,18959,Coordinate installation of new equipment.,IT infrastructure
+15-1241.00,18979,"Monitor and analyze network performance and reports on data input or output to detect problems, identify inefficient use of computer resources, or perform capacity planning.",IT infrastructure
+15-1241.00,18969,Develop network-related documentation.,IT infrastructure
+15-1241.00,18966,"Develop and write procedures for installation, use, or troubleshooting of communications hardware or software.",IT infrastructure
+15-1241.00,18980,"Participate in network technology upgrade or expansion projects, including installation of hardware and software and integration testing.",IT infrastructure
+15-1241.00,18962,"Design, build, or operate equipment configuration prototypes, including network hardware, software, servers, or server operation systems.",IT infrastructure
+15-1241.00,18956,Adjust network sizes to meet volume or capacity demands.,IT infrastructure
+15-1241.00,18958,Communicate with system users to ensure accounts are set up properly or to diagnose and solve operational problems.,IT infrastructure
+15-1241.00,18967,"Develop conceptual, logical, or physical network designs.",IT infrastructure
+15-1241.00,18975,Evaluate network designs to determine whether customer requirements are met efficiently and effectively.,IT infrastructure
+15-1241.00,18988,"Communicate with vendors to gather information about products, alert them to future needs, resolve problems, or address system maintenance issues.",IT infrastructure
+15-1241.00,18972,Develop plans or budgets for network equipment replacement.,IT infrastructure
+15-1241.00,18957,"Communicate with customers, sales staff, or marketing staff to determine customer needs.",IT infrastructure
+15-1241.00,18964,"Determine specific network hardware or software requirements, such as platforms, interfaces, bandwidths, or routine schemas.",IT infrastructure
+15-1241.00,18982,"Prepare detailed network specifications, including diagrams, charts, equipment configurations, or recommended technologies.",IT infrastructure
+15-1241.00,18985,Supervise engineers or other staff in the design or implementation of network solutions.,IT infrastructure
+15-1241.00,18984,Research and test new or modified hardware or software products to determine performance and interoperability.,IT infrastructure
+15-1241.00,18974,Estimate time and materials needed to complete projects.,IT infrastructure
+15-1241.00,18963,"Design, organize, and deliver product awareness, skills transfer, or product education sessions for staff or suppliers.",IT infrastructure
+15-1241.00,18976,Explain design specifications to integration or test engineers.,IT infrastructure
+15-1241.00,18973,"Develop procedures to track, project, or report network availability, reliability, capacity, or utilization.",IT infrastructure
+15-1241.00,18961,Coordinate network or design activities with designers of associated networks.,IT infrastructure
+15-1241.00,18983,"Prepare or monitor project schedules, budgets, or cost control systems.",IT infrastructure
+15-1241.00,18981,Prepare design presentations and proposals for staff or customers.,IT infrastructure
+15-1241.00,18986,Use network computer-aided design (CAD) software packages to optimize network designs.,IT infrastructure
+15-1241.00,18987,"Visit vendors, attend conferences or training sessions, or study technical journals to keep up with changes in technology.",IT infrastructure
+15-1241.00,18970,Develop or maintain project reporting systems.,IT infrastructure
+15-1241.00,18978,"Maintain or coordinate the maintenance of network peripherals, such as printers.",IT infrastructure
+15-1242.00,1299,Modify existing databases and database management systems or direct programmers and analysts to make changes.,Data engineering
+15-1242.00,1301,"Plan, coordinate, and implement security measures to safeguard information in computer files against accidental or unauthorized damage, modification or disclosure.",Data engineering
+15-1242.00,21649,Plan and install upgrades of database management system software to enhance database performance.,Data engineering
+15-1242.00,1305,Specify users and user access levels for each segment of database.,Data engineering
+15-1242.00,21651,Test changes to database applications or systems.,Data engineering
+15-1242.00,1300,"Test programs or databases, correct errors, and make necessary modifications.",Data engineering
+15-1242.00,1303,Train users and answer questions.,Data engineering
+15-1242.00,21650,Provide technical support to junior staff or clients.,Data engineering
+15-1242.00,1302,"Approve, schedule, plan, and supervise the installation and testing of new products and improvements to computer systems, such as the installation of new databases.",Data engineering
+15-1242.00,1298,Develop standards and guidelines for the use and acquisition of software and to protect vulnerable information.,Data engineering
+15-1242.00,1313,"Write and code logical and physical database descriptions and specify identifiers of database to management system, or direct others in coding descriptions.",Data engineering
+15-1242.00,1306,"Develop data models describing data elements and how they are used, following procedures and using pen, template, or computer software.",Data engineering
+15-1242.00,1311,Select and enter codes to monitor database performance and to create production databases.,Data engineering
+15-1242.00,21648,"Identify, evaluate and recommend hardware or software technologies to achieve desired database performance.",Data engineering
+15-1242.00,1309,Review procedures in database management system manuals to make changes to database.,Data engineering
+15-1242.00,1312,Identify and evaluate industry trends in database systems to serve as a source of information and advice for upper management.,Data engineering
+15-1242.00,1314,"Review workflow charts developed by programmer analyst to understand tasks computer will perform, such as updating records.",Data engineering
+15-1242.00,1315,Revise company definition of data as defined in data dictionary.,Data engineering
+15-1243.00,16115,Develop and document database architectures.,Data engineering
+15-1243.00,16113,"Collaborate with system architects, software architects, design analysts, and others to understand business or industry requirements.",Data engineering
+15-1243.00,16114,"Develop database architectural strategies at the modeling, design and implementation stages to address business or industry requirements.",Data engineering
+15-1243.00,16109,"Design databases to support business applications, ensuring system scalability, security, performance, and reliability.",Data engineering
+15-1243.00,16108,"Develop data models for applications, metadata tables, views or related database structures.",Data engineering
+15-1243.00,16110,"Design database applications, such as interfaces, data transfer mechanisms, global temporary tables, data partitions, and function-based indexes to enable efficient access of the generic database structure.",Data engineering
+15-1243.00,21653,"Develop methods for integrating different products so they work properly together, such as customizing commercial databases to fit specific needs.",Data engineering
+15-1243.00,16112,Create and enforce database development standards.,Data engineering
+15-1243.00,16105,"Document and communicate database schemas, using accepted notations.",Data engineering
+15-1243.00,21652,"Develop data model describing data elements and their use, following procedures and using pen, template or computer software.",Data engineering
+15-1243.00,21659,Work as part of a project team to coordinate database development and determine project scope and limitations.,Data engineering
+15-1243.00,16100,"Set up database clusters, backup, or recovery processes.",Data engineering
+15-1243.00,16111,"Demonstrate database technical functionality, such as performance, security and reliability.",Data engineering
+15-1243.00,16107,Develop load-balancing processes to eliminate down time for backup processes.,Data engineering
+15-1243.00,16104,Identify and correct deviations from database development standards.,Data engineering
+15-1243.00,21656,Review project requests describing database user needs to estimate time and cost required to accomplish project.,Data engineering
+15-1243.00,21660,"Write and code logical and physical database descriptions, and specify identifiers of database to management system or direct others in coding descriptions.",Data engineering
+15-1243.00,16106,"Develop or maintain archived procedures, procedural codes, or queries for applications.",Data engineering
+15-1243.00,21654,"Establish and calculate optimum values for database parameters, using manuals and calculators.",Data engineering
+15-1243.01,16132,"Develop data warehouse process models, including sourcing, loading, transformation, and extraction.",Data engineering
+15-1243.01,16121,"Verify the structure, accuracy, or quality of warehouse data.",Data engineering
+15-1243.01,16124,"Map data between source systems, data warehouses, and data marts.",Data engineering
+15-1243.01,16126,"Develop and implement data extraction procedures from other systems, such as administration, billing, or claims.",Data engineering
+15-1243.01,16128,Design and implement warehouse database structures.,Data engineering
+15-1243.01,16127,"Develop or maintain standards, such as organization, structure, or nomenclature, for the design of data warehouse elements, such as data architectures, models, tools, and databases.",Data engineering
+15-1243.01,16118,Provide or coordinate troubleshooting support for data warehouses.,Data engineering
+15-1243.01,16120,"Write new programs or modify existing programs to meet customer requirements, using current programming languages and technologies.",Data engineering
+15-1243.01,16133,"Design, implement, or operate comprehensive data warehouse systems to balance optimization of data access with batch loading and resource utilization factors, according to customer requirements.",Data engineering
+15-1243.01,16123,"Perform system analysis, data analysis or programming, using a variety of computer languages and procedures.",Data engineering
+15-1243.01,16129,"Create supporting documentation, such as metadata and diagrams of entity relationships, business processes, and process flow.",Data engineering
+15-1243.01,16131,Create or implement metadata processes and frameworks.,Data engineering
+15-1243.01,16117,"Review designs, codes, test plans, or documentation to ensure quality.",Data engineering
+15-1243.01,16130,"Create plans, test files, and scripts for data warehouse testing, ranging from unit to integration testing.",Data engineering
+15-1243.01,16122,"Select methods, techniques, or criteria for data warehousing evaluative procedures.",Data engineering
+15-1243.01,16125,"Implement business rules via stored procedures, middleware, or other technologies.",Data engineering
+15-1243.01,16119,Prepare functional or technical documentation for data warehouses.,Data engineering
+15-1243.01,16116,Test software systems or applications for software enhancements or new products.,Data engineering
+15-1244.00,1318,"Maintain and administer computer networks and related computing environments, including computer hardware, systems software, applications software, and all configurations.",IT infrastructure
+15-1244.00,1317,Perform data backups and disaster recovery operations.,IT infrastructure
+15-1244.00,15205,"Diagnose, troubleshoot, and resolve hardware, software, or other network and system problems, and replace defective components when necessary.",IT infrastructure
+15-1244.00,15206,"Configure, monitor, and maintain email applications or virus protection software.",IT infrastructure
+15-1244.00,1320,Operate master consoles to monitor the performance of computer systems and networks and to coordinate computer network access and use.,IT infrastructure
+15-1244.00,1325,Monitor network performance to determine whether adjustments are needed and where changes will be needed in the future.,IT infrastructure
+15-1244.00,1319,"Plan, coordinate, and implement network security measures to protect data, software, and hardware.",IT infrastructure
+15-1244.00,1329,Analyze equipment performance records to determine the need for repair or replacement.,IT infrastructure
+15-1244.00,1324,Confer with network users about solutions to existing system problems.,IT infrastructure
+15-1244.00,1323,"Recommend changes to improve systems and network configurations, and determine hardware or software requirements related to such changes.",IT infrastructure
+15-1244.00,1322,"Design, configure, and test computer hardware, networking software and operating system software.",IT infrastructure
+15-1244.00,1321,"Perform routine network startup and shutdown procedures, and maintain control records.",IT infrastructure
+15-1244.00,1327,"Load computer tapes and disks, and install software and printer paper or forms.",IT infrastructure
+15-1244.00,1326,Train people in computer system use.,IT infrastructure
+15-1244.00,1330,"Maintain logs related to network functions, as well as maintenance and repair records.",IT infrastructure
+15-1244.00,1328,"Gather data pertaining to customer needs, and use the information to identify, predict, interpret, and evaluate system and network requirements.",IT infrastructure
+15-1244.00,1333,Coordinate with vendors and with company personnel to facilitate purchases.,IT infrastructure
+15-1244.00,15208,"Implement and provide technical support for voice services and equipment, such as private branch exchange, voice mail system, and telecom system.",IT infrastructure
+15-1244.00,1332,Maintain an inventory of parts for emergency repairs.,IT infrastructure
+15-1244.00,15207,"Research new technologies by attending seminars, reading trade articles, or taking classes, and implement or recommend the implementation of new technologies.",IT infrastructure
+15-1251.00,1273,"Write, analyze, review, and rewrite programs, using workflow chart and diagram, and applying knowledge of computer capabilities, subject matter, and symbolic logic.",Software & QA
+15-1251.00,1267,Correct errors by making appropriate changes and rechecking the program to ensure that the desired results are produced.,Software & QA
+15-1251.00,1272,"Perform or direct revision, repair, or expansion of existing programs to increase operating efficiency or adapt to new requirements.",Software & QA
+15-1251.00,1270,"Write, update, and maintain computer programs or software packages to handle specific jobs such as tracking inventory, storing or retrieving data, or controlling other equipment.",Software & QA
+15-1251.00,1271,"Consult with managerial, engineering, and technical personnel to clarify program intent, identify problems, and suggest changes.",Software & QA
+15-1251.00,1268,Conduct trial runs of programs and software applications to be sure they will produce the desired information and that the instructions are correct.,Software & QA
+15-1251.00,1276,"Prepare detailed workflow charts and diagrams that describe input, output, and logical operation, and convert them into a series of instructions coded in a computer language.",Software & QA
+15-1251.00,1269,"Compile and write documentation of program development and subsequent revisions, inserting comments in the coded instructions so others can understand the program.",Software & QA
+15-1251.00,1278,Consult with and assist computer operators or system analysts to define and resolve problems in running computer programs.,Software & QA
+15-1251.00,1277,Perform systems analysis and programming tasks to maintain and control the use of computer systems software as a systems programmer.,Software & QA
+15-1251.00,1274,Write or contribute to instructions or manuals to guide end users.,Software & QA
+15-1251.00,1275,"Investigate whether networks, workstations, the central processing unit of the system, or peripheral equipment are responding to a program's instructions.",Software & QA
+15-1251.00,1279,"Assign, coordinate, and review work and activities of programming personnel.",Software & QA
+15-1251.00,1281,Train subordinates in programming and program coding.,Software & QA
+15-1251.00,21049,Develop Web sites.,Software & QA
+15-1251.00,21050,Train users on the use and function of computer programs.,Software & QA
+15-1251.00,1280,Collaborate with computer manufacturers and other users to develop new programming methods.,Software & QA
+15-1252.00,21662,Analyze user needs and software requirements to determine feasibility of design within time and cost constraints.,Software & QA
+15-1252.00,21669,"Develop or direct software system testing or validation procedures, programming, or documentation.",Software & QA
+15-1252.00,21664,"Confer with systems analysts, engineers, programmers and others to design systems and to obtain information on project limitations and capabilities, performance requirements and interfaces.",Software & QA
+15-1252.00,21670,"Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance.",Software & QA
+15-1252.00,21673,"Prepare reports or correspondence concerning project specifications, activities, or status.",Software & QA
+15-1252.00,21661,"Analyze information to determine, recommend, and plan installation of a new system or modification of an existing system.",Software & QA
+15-1252.00,21676,"Store, retrieve, and manipulate data for analysis of system capabilities and requirements.",Software & QA
+15-1252.00,21667,"Design, develop and modify software systems, using scientific analysis and mathematical models to predict and measure outcomes and consequences of design.",Software & QA
+15-1252.00,21668,Determine system performance standards.,Software & QA
+15-1252.00,21665,"Consult with customers or other departments on project status, proposals, or technical issues, such as software system design or maintenance.",Software & QA
+15-1252.00,21663,Confer with data processing or project managers to obtain information on limitations or capabilities for data processing projects.,Software & QA
+15-1252.00,21671,Monitor functioning of equipment to ensure system operates in conformance with specifications.,Software & QA
+15-1252.00,21666,Coordinate installation of software system.,Software & QA
+15-1252.00,21678,"Supervise the work of programmers, technologists and technicians and other engineering and scientific personnel.",Software & QA
+15-1252.00,21677,"Supervise and assign work to programmers, designers, technologists, technicians, or other engineering or scientific personnel.",Software & QA
+15-1252.00,21672,"Obtain and evaluate information on factors such as reporting formats required, costs, or security needs to determine hardware configuration.",Software & QA
+15-1252.00,21679,Train users to use new or modified equipment.,Software & QA
+15-1253.00,14642,"Identify, analyze, and document problems with program function, output, online screen, or content.",Software & QA
+15-1253.00,14641,"Document software defects, using a bug tracking system, and report defects to software developers.",Software & QA
+15-1253.00,14640,"Develop testing programs that address areas such as database impacts, software scenarios, regression testing, negative testing, error or bug retests, or usability.",Software & QA
+15-1253.00,14638,"Design test plans, scenarios, scripts, or procedures.",Software & QA
+15-1253.00,14648,Document test procedures to ensure replicability and compliance with standards.,Software & QA
+15-1253.00,14653,Provide feedback and recommendations to developers on software usability and functionality.,Software & QA
+15-1253.00,14652,"Install, maintain, or use software testing programs.",Software & QA
+15-1253.00,14639,Test system modifications to prepare for implementation.,Software & QA
+15-1253.00,14644,Create or maintain databases of known test defects.,Software & QA
+15-1253.00,14649,"Develop or specify standards, methods, or procedures to determine product quality or release readiness.",Software & QA
+15-1253.00,14643,Monitor bug resolution efforts and track successes.,Software & QA
+15-1253.00,14650,Update automated test scripts to ensure currency.,Software & QA
+15-1253.00,14646,"Participate in product design reviews to provide input on functional requirements, product designs, schedules, or potential problems.",Software & QA
+15-1253.00,14645,Plan test schedules or strategies in accordance with project scope or delivery dates.,Software & QA
+15-1253.00,14654,Monitor program performance to ensure efficient and problem-free operations.,Software & QA
+15-1253.00,14655,"Conduct software compatibility tests with programs, hardware, operating systems, or network environments.",Software & QA
+15-1253.00,14651,Investigate customer problems referred by technical support.,Software & QA
+15-1253.00,14647,"Review software documentation to ensure technical accuracy, compliance, or completeness, or to mitigate risks.",Software & QA
+15-1253.00,14658,"Identify program deviance from standards, and suggest modifications to ensure compliance.",Software & QA
+15-1253.00,14661,"Perform initial debugging procedures by reviewing configuration files, logs, or code pieces to determine breakdown source.",Software & QA
+15-1253.00,14659,Design or develop automated testing tools.,Software & QA
+15-1253.00,14656,Install and configure recreations of software production environments to allow testing of software performance.,Software & QA
+15-1253.00,14657,Collaborate with field staff or customers to evaluate or diagnose problems and recommend possible solutions.,Software & QA
+15-1253.00,14660,Coordinate user or third-party testing.,Software & QA
+15-1253.00,14662,Visit beta testing sites to evaluate software performance.,Software & QA
+15-1253.00,14664,Conduct historical analyses of test results.,Software & QA
+15-1253.00,14663,Evaluate or recommend software for testing or bug tracking.,Software & QA
+15-1253.00,21680,"Modify existing software to correct errors, allow it to adapt to new hardware, or to improve its performance.",Software & QA
+15-1253.00,21681,"Recommend purchase of equipment to control dust, temperature, or humidity in area of system installation.",Software & QA
+15-1254.00,14707,Write supporting code for Web applications or Web sites.,Web & interface design
+15-1254.00,14694,"Design, build, or maintain Web sites, using authoring or scripting languages, content creation tools, management tools, and digital media.",Web & interface design
+15-1254.00,14698,Back up files from Web sites to local directories for instant recovery in case of problems.,Web & interface design
+15-1254.00,14711,"Select programming languages, design tools, or applications.",Web & interface design
+15-1254.00,14700,"Evaluate code to ensure that it is valid, is properly structured, meets industry standards, and is compatible with browsers, devices, or operating systems.",Web & interface design
+15-1254.00,14704,Develop databases that support Web applications and Web sites.,Web & interface design
+15-1254.00,14710,"Perform Web site tests according to planned schedules, or after any Web site or product revision.",Web & interface design
+15-1254.00,14695,Perform or direct Web site updates.,Web & interface design
+15-1254.00,14701,"Maintain understanding of current Web technologies or programming practices through continuing education, reading, or participation in professional conferences, workshops, or groups.",Web & interface design
+15-1254.00,14702,Analyze user needs to determine technical requirements.,Web & interface design
+15-1254.00,14713,"Respond to user email inquiries, or set up automated systems to send responses.",Web & interface design
+15-1254.00,14705,Renew domain name registrations.,Web & interface design
+15-1254.00,14697,"Confer with management or development teams to prioritize needs, resolve conflicts, develop content criteria, or choose solutions.",Web & interface design
+15-1254.00,14708,Communicate with network personnel or Web site hosting agencies to address hardware or software issues affecting Web sites.,Web & interface design
+15-1254.00,14706,Collaborate with management or users to develop e-commerce strategies and to integrate these strategies with Web sites.,Web & interface design
+15-1254.00,14726,"Document test plans, testing procedures, or test results.",Web & interface design
+15-1254.00,14717,Establish appropriate server directory trees.,Web & interface design
+15-1254.00,14719,Recommend and implement performance improvements.,Web & interface design
+15-1254.00,14728,"Document technical factors such as server load, bandwidth, database performance, and browser and device types.",Web & interface design
+15-1254.00,14714,Develop or implement procedures for ongoing Web site revision.,Web & interface design
+15-1254.00,14724,"Create Web models or prototypes that include physical, interface, logical, or data models.",Web & interface design
+15-1254.00,14722,"Provide clear, detailed descriptions of Web site specifications, such as product features, activities, software, communication protocols, programming languages, and operating systems software and hardware.",Web & interface design
+15-1254.00,14725,Evaluate or recommend server hardware or software.,Web & interface design
+15-1254.00,14723,Monitor security system performance logs to identify problems and notify security specialists when problems occur.,Web & interface design
+15-1254.00,14729,Install and configure hypertext transfer protocol (HTTP) servers and associated operating systems.,Web & interface design
+15-1254.00,14727,"Research, document, rate, or select alternatives for Web architecture or technologies.",Web & interface design
+15-1254.00,14730,Develop system interaction or sequence diagrams.,Web & interface design
+15-1254.00,21683,"Design and implement Web site security measures, such as firewalls and message encryption.",Web & interface design
+15-1254.00,21684,"Incorporate technical considerations into Web site design plans, such as budgets, equipment, performance requirements, and legal issues including accessibility and privacy.",Web & interface design
+15-1255.00,21686,"Collaborate with web development professionals, such as front-end or back-end developers, to complete the full scope of Web development projects.",Web & interface design
+15-1255.00,21688,Conduct user research to determine design requirements and analyze user feedback to improve design quality.,Web & interface design
+15-1255.00,21690,Create searchable indices for Web page content.,Web & interface design
+15-1255.00,21693,Develop and document style guidelines for Web site content.,Web & interface design
+15-1255.00,21694,Develop new visual design concepts and modify concepts based on stakeholder feedback.,Web & interface design
+15-1255.00,21697,"Develop Web site maps, application models, image templates, or page templates that meet project goals, user needs, or industry standards.",Web & interface design
+15-1255.00,21698,"Develop, validate, and document test routines and schedules to ensure that test cases mimic external interfaces and address all browser and device types.",Web & interface design
+15-1255.00,21699,"Direct and execute pre-production activities, such as creating moodboards or storyboards and establishing a project timeline.",Web & interface design
+15-1255.00,21701,Identify or maintain links to and from other Web sites and check links to ensure proper functioning.,Web & interface design
+15-1255.00,21702,"Identify problems uncovered by testing or customer feedback, and correct problems or refer problems to appropriate personnel for correction.",Web & interface design
+15-1255.00,21703,"Incorporate technical considerations into Web site design plans, such as budgets, equipment, performance requirements, or legal issues including accessibility and privacy.",Web & interface design
+15-1255.00,21708,Register Web sites with search engines to increase Web site traffic.,Web & interface design
+15-1255.00,21709,"Research and apply innovative solutions for product design, visuals, and user experience to meet the needs of individual Web development projects.",Web & interface design
+15-1255.00,21713,"Write and edit technical documentation for digital interface products and designs, such as user manuals, testing protocols, and reports.",Web & interface design
+15-1299.01,14734,"Monitor systems for intrusions or denial of service attacks, and report security breaches to appropriate personnel.",Web & interface design
+15-1299.01,14741,Identify or document backup or recovery plans.,Web & interface design
+15-1299.01,14731,Back up or modify applications and related data to provide for disaster recovery.,Web & interface design
+15-1299.01,14758,"Correct testing-identified problems, or recommend actions for their resolution.",Web & interface design
+15-1299.01,14748,"Identify, standardize, and communicate levels of access and security.",Web & interface design
+15-1299.01,14732,"Determine sources of Web page or server problems, and take action to correct such problems.",Web & interface design
+15-1299.01,14740,"Implement updates, upgrades, and patches in a timely manner to limit loss of service.",Web & interface design
+15-1299.01,14735,"Implement Web site security measures, such as firewalls or message encryption.",Web & interface design
+15-1299.01,14737,"Collaborate with development teams to discuss, analyze, or resolve usability issues.",Web & interface design
+15-1299.01,14750,"Test issues such as system integration, performance, and system security on a regular schedule or after any major program modifications.",Web & interface design
+15-1299.01,14756,Perform user testing or usage analyses to determine Web sites' effectiveness or usability.,Web & interface design
+15-1299.01,14753,Document application and Web site changes or change procedures.,Web & interface design
+15-1299.01,14749,"Track, compile, and analyze Web site usage data.",Web & interface design
+15-1299.01,14738,Test backup or recovery plans regularly and resolve any problems.,Web & interface design
+15-1299.01,14751,"Recommend Web site improvements, and develop budgets to support recommendations.",Web & interface design
+15-1299.01,14733,"Review or update Web page content or links in a timely manner, using appropriate tools.",Web & interface design
+15-1299.01,14743,"Install or configure Web server software or hardware to ensure that directory structure is well-defined, logical, and secure, and that files are named properly.",Web & interface design
+15-1299.01,14744,"Gather, analyze, or document user feedback to locate or resolve sources of problems.",Web & interface design
+15-1299.01,14762,Set up or maintain monitoring tools on Web servers or Web sites.,Web & interface design
+15-1299.01,14739,"Monitor Web developments through continuing education, reading, or participation in professional conferences, workshops, or groups.",Web & interface design
+15-1299.01,14759,Develop or document style guidelines for Web site content.,Web & interface design
+15-1299.01,14745,Develop Web site performance metrics.,Web & interface design
+15-1299.01,14742,"Collaborate with Web developers to create and operate internal and external Web sites, or to manage projects, such as e-marketing campaigns.",Web & interface design
+15-1299.01,14746,Identify or address interoperability requirements.,Web & interface design
+15-1299.01,14761,Check and analyze operating system or application log files regularly to verify proper system performance.,Web & interface design
+15-1299.01,14755,Provide training or technical assistance in Web site implementation or use.,Web & interface design
+15-1299.01,14764,"Evaluate testing routines or procedures for adequacy, sufficiency, and effectiveness.",Web & interface design
+15-1299.01,14752,"Inform Web site users of problems, problem resolutions, or application changes and updates.",Web & interface design
+15-1299.01,14747,Document installation or configuration procedures to allow maintenance and repetition.,Web & interface design
+15-1299.01,14763,Develop testing routines and procedures.,Web & interface design
+15-1299.01,14765,Test new software packages for use in Web operations or other applications.,Web & interface design
+15-1299.01,14760,"Develop and implement marketing plans for home pages, including print advertising or advertisement rotation.",Web & interface design
+15-1299.01,14736,"Administer internet or intranet infrastructure, including Web, file, and mail servers.",Web & interface design
+15-1299.05,21776,"Identify security system weaknesses, using penetration tests.",Information security
+15-1299.05,21769,Coordinate monitoring of networks or systems for security breaches or intrusions.,Information security
+15-1299.05,21766,"Assess the quality of security controls, using performance indicators.",Information security
+15-1299.05,21783,"Train staff on, and oversee the use of, information security standards, policies, and best practices.",Information security
+15-1299.05,21782,"Scan networks, using vulnerability assessment tools to identify vulnerabilities.",Information security
+15-1299.05,21774,Develop response and recovery strategies for security breaches.,Information security
+15-1299.05,21767,Conduct investigations of information security breaches to identify vulnerabilities and evaluate the damage.,Information security
+15-1299.05,21773,"Develop or install software, such as firewalls and data encryption programs, to protect sensitive information.",Information security
+15-1299.05,21777,"Oversee development of plans to safeguard computer files against accidental or unauthorized modification, destruction, or disclosure or to meet emergency data processing needs.",Information security
+15-1299.05,21775,Identify or implement solutions to information security problems.,Information security
+15-1299.05,21771,Develop information security standards and best practices.,Information security
+15-1299.05,21780,Recommend information security enhancements to management.,Information security
+15-1299.05,21778,Oversee performance of risk assessment or execution of system tests to ensure the functioning of data processing activities or security measures.,Information security
+15-1299.05,21770,Coordinate vulnerability assessments or analysis of information security systems.,Information security
+15-1299.05,21781,Review security assessments for computing environments or check for compliance with cybersecurity standards and regulations.,Information security
+15-1299.05,21784,Troubleshoot security and network problems.,Information security
+15-1299.05,21768,"Coordinate documentation of computer security or emergency measure policies, procedures, or tests.",Information security
+15-1299.05,21772,"Develop or implement software tools to assist in the detection, prevention, and analysis of security threats.",Information security
+15-1299.05,21785,Write reports regarding investigations of information security breaches or network evaluations.,Information security
+15-1299.05,21779,Provide technical support to computer users for installation and use of security products.,Information security
+15-1299.06,21786,Adhere to legal policies and procedures related to handling digital media.,Information security
+15-1299.06,21787,Analyze log files or other digital information to identify the perpetrators of network intrusions.,Information security
+15-1299.06,21788,Conduct predictive or reactive analyses on security measures to support cyber security initiatives.,Information security
+15-1299.06,21789,Create system images or capture network settings from information technology environments to preserve as evidence.,Information security
+15-1299.06,21790,"Develop plans for investigating alleged computer crimes, violations, or suspicious activity.",Information security
+15-1299.06,21791,"Develop policies or requirements for data collection, processing, or reporting.",Information security
+15-1299.06,21792,Duplicate digital evidence to use for data recovery and analysis procedures.,Information security
+15-1299.06,21793,Identify or develop reverse-engineering tools to improve system capabilities or detect vulnerabilities.,Information security
+15-1299.06,21794,Maintain cyber defense software or hardware to support responses to cyber incidents.,Information security
+15-1299.06,21795,"Maintain knowledge of laws, regulations, policies or other issuances pertaining to digital forensics or information privacy.",Information security
+15-1299.06,21796,Perform file signature analysis to verify files on storage media or discover potential hidden files.,Information security
+15-1299.06,21797,Perform forensic investigations of operating or file systems.,Information security
+15-1299.06,21798,"Perform web service network traffic analysis or waveform analysis to detect anomalies, such as unusual events or trends.",Information security
+15-1299.06,21799,Preserve and maintain digital forensic evidence for analysis.,Information security
+15-1299.06,21800,Recommend cyber defense software or hardware to support responses to cyber incidents.,Information security
+15-1299.06,21801,Recover data or decrypt seized data.,Information security
+15-1299.06,21802,"Write and execute scripts to automate tasks, such as parsing large data files.",Information security
+15-1299.06,21803,"Write cyber defense recommendations, reports, or white papers using research or experience.",Information security
+15-1299.06,21804,"Write reports, sign affidavits, or give depositions for legal proceedings.",Information security
+15-1299.06,21805,Write technical summaries to report findings.,Information security
+15-2041.00,8956,Analyze and interpret statistical data to identify significant differences in relationships among sources of information.,Data science
+15-2041.00,8958,"Evaluate the statistical methods and procedures used to obtain data to ensure validity, applicability, efficiency, and accuracy.",Data science
+15-2041.00,8953,"Report results of statistical analyses, including information in the form of graphs, charts, and tables.",Data science
+15-2041.00,21100,"Determine whether statistical methods are appropriate, based on user needs or research questions of interest.",Data science
+15-2041.00,8957,"Prepare data for processing by organizing information, checking for inaccuracies, and adjusting and weighting the raw data.",Data science
+15-2041.00,8966,"Develop and test experimental designs, sampling techniques, and analytical methods.",Data science
+15-2041.00,8955,"Identify relationships and trends in data, as well as any factors that could affect the results of research.",Data science
+15-2041.00,20194,"Present statistical and nonstatistical results, using charts, bullets, and graphs, in meetings or conferences to audiences such as clients, peers, and students.",Data science
+15-2041.00,8961,"Design research projects that apply valid scientific techniques, and use information obtained from baselines or historical data to structure uncompromised and efficient analyses.",Data science
+15-2041.00,8965,"Adapt statistical methods to solve specific problems in many fields, such as economics, biology, and engineering.",Data science
+15-2041.00,8959,"Evaluate sources of information to determine any limitations, in terms of reliability or usability.",Data science
+15-2041.00,8954,"Process large amounts of data for statistical modeling and graphic analysis, using computers.",Data science
+15-2041.00,20193,Develop software applications or programming for statistical modeling and graphic analysis.,Data science
+15-2041.00,20192,Report results of statistical analyses in peer-reviewed papers and technical manuals.,Data science
+15-2041.00,8960,"Plan data collection methods for specific projects, and determine the types and sizes of sample groups to be used.",Data science
+15-2041.00,8964,"Apply sampling techniques, or use complete enumeration bases to determine and define groups to be surveyed.",Data science
+15-2041.00,8967,"Examine theories, such as those of probability and inference, to discover mathematical bases for new or improved methods of obtaining and evaluating numerical data.",Data science
+15-2041.00,8963,Supervise and provide instructions for workers collecting and tabulating data.,Data science
+15-2041.00,21101,Prepare and structure data warehouses for storing data.,Data science
+15-2051.00,21823,"Analyze, manipulate, or process large sets of data using statistical software.",Data science
+15-2051.00,21824,"Apply feature selection algorithms to models predicting outcomes of interest, such as sales, attrition, and healthcare use.",Data science
+15-2051.00,21825,Apply sampling techniques to determine groups to be surveyed or use complete enumeration methods.,Data science
+15-2051.00,21826,Clean and manipulate raw data using statistical software.,Data science
+15-2051.00,21827,"Compare models using statistical performance metrics, such as loss functions or proportion of explained variance.",Data science
+15-2051.00,21828,"Create graphs, charts, or other visualizations to convey the results of data analysis using specialized software.",Data science
+15-2051.00,21829,Deliver oral or written presentations of the results of mathematical modeling and data analysis to management or other end users.,Data science
+15-2051.00,21830,"Design surveys, opinion polls, or other instruments to collect data.",Data science
+15-2051.00,21831,Identify business problems or management objectives that can be addressed through data analysis.,Data science
+15-2051.00,21832,Identify relationships and trends or any factors that could affect the results of research.,Data science
+15-2051.00,21833,"Identify solutions to business problems, such as budgeting, staffing, and marketing decisions, using the results of data analysis.",Data science
+15-2051.00,21834,"Propose solutions in engineering, the sciences, and other fields using mathematical theories and techniques.",Data science
+15-2051.00,21835,"Read scientific articles, conference papers, or other sources of research to identify emerging analytic trends and technologies.",Data science
+15-2051.00,21836,Recommend data-driven solutions to key stakeholders.,Data science
+15-2051.00,21837,"Test, validate, and reformulate models to ensure accurate prediction of outcomes of interest.",Data science
+15-2051.00,21838,Write new functions or applications in programming languages to conduct analyses.,Data science
+15-2051.01,16150,"Generate standard or custom reports summarizing business, financial, or economic data for review by executives, managers, clients, and other stakeholders.",Data science
+15-2051.01,16139,"Maintain or update business intelligence tools, databases, dashboards, systems, or methods.",Data science
+15-2051.01,16140,Manage timely flow of business intelligence information to users.,Data science
+15-2051.01,16134,"Provide technical support for existing reports, dashboards, or other tools.",Data science
+15-2051.01,16141,Identify and analyze industry or geographic trends with business strategy implications.,Data science
+15-2051.01,16142,"Document specifications for business intelligence or information technology reports, dashboards, or other outputs.",Data science
+15-2051.01,16144,"Create business intelligence tools or systems, including design of related databases, spreadsheets, or outputs.",Data science
+15-2051.01,16146,"Collect business intelligence data from available industry reports, public information, field reports, or purchased sources.",Data science
+15-2051.01,16143,"Disseminate information regarding tools, reports, or metadata enhancements.",Data science
+15-2051.01,16145,Conduct or coordinate tests to ensure that intelligence is consistent with defined needs.,Data science
+15-2051.01,16149,Synthesize current business intelligence or trend data to support recommendations for action.,Data science
+15-2051.01,16148,"Analyze competitive market strategies through analysis of related product, market, or share trends.",Data science
+15-2051.01,16136,"Identify or monitor current and potential customers, using business intelligence tools.",Data science
+15-2051.01,16138,"Communicate with customers, competitors, suppliers, professional organizations, or others to stay abreast of industry or business trends.",Data science
+15-2051.01,16135,"Maintain library of model documents, templates, or other reusable knowledge assets.",Data science
+15-2051.01,16137,Create or review technical design documentation to ensure the accurate development of reporting solutions.,Data science
+15-2051.01,16147,Analyze technology trends to identify markets for future product development or to improve sales of existing products.,Data science
