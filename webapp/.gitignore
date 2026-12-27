@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.egg-info/
+.wrangler/
+pids/
+.pm2/
+uploads/
+*.tar.gz
+*.zip
+.env.local
