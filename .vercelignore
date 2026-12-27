@@ -1,0 +1,16 @@
+**/.env*
+**/firebase.web.json
+**/*.sqlite*
+**/*.db
+**/*.pem
+**/*.key
+**/.venv/**
+**/node_modules/**
+**/__pycache__/**
+**/*adminsdk*.json
+**/*credentials*.json
+docs/
+tests/
+frontend/
+ai-engine/training/
+ai-engine/data/

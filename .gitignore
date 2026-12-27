@@ -1,56 +1,38 @@
-# Node.js
+.venv/
+venv/
 node_modules/
-.npm/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Environment variables
 .env
 .env.*
-!.env.example
-!.env.sample
-
-# Python
 __pycache__/
-*.py[cod]
-venv/
-.venv/
-env/
-.pytest_cache/
-.mypy_cache/
+*.pyc
+*.sqlite3*
+*.log
+.DS_Store
+.train/
+firebase.web.json
 
-# Build files
-dist/
-build/
-.vite/
-coverage/
-.cache/
-
-# IDE
+# Keep personal files and deployment credentials outside Git
+.vercel/
+.nexskill/
 .vscode/
 .idea/
-
-# Operating system
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Logs
-*.log
-logs/
-
-# Uploaded resumes and temporary files
-uploads/
-temp/
-tmp/
-
-# Deployment
-.vercel/
-
-# Credentials
-credentials.json
-service-account*.json
+*.db*
+*.sqlite*
 *.pem
 *.key
+*.pfx
+*.p12
+*.zip
+*.pdf
+!docs/sample-resume.pdf
+*.docx
+*.doc
+*.csv
+!ai-engine/data/tasks.csv
+*credentials*.json
+*service*account*.json
+*firebase-adminsdk*.json
+.npmrc
+uploads/
+reports/
+frontend/dist/
