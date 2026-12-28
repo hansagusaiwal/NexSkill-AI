@@ -19,7 +19,7 @@ Turn your résumé into a personalized learning roadmap, identify skill gaps, an
 [Features](#features) • [Screenshots](#screenshots) • [Architecture](#system-architecture) • [Machine Learning](#machine-learning) • [Installation](#getting-started) • [Documentation](#documentation)
 
 <!-- Uncomment after deployment and replace the URL -->
-[Live Demo](http://nex-skill-ai.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_NexSkill_AI-10B981?style=for-the-badge&logo=vercel&logoColor=white)](https://nex-skill-ai.vercel.app/)
 
 </div>
 
