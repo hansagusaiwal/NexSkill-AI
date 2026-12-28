@@ -1,4 +1,4 @@
-# Local Google sign-in for NexSkill 3.0
+# Local Google sign-in for NexSkill 3.1
 
 This optional integration uses Firebase Authentication and an internet connection. Résumé analysis and local password login still work offline after installation. Your local database stays in the same location as 2.0. Use one copy of the server at a time and back up your existing database before upgrading.
 

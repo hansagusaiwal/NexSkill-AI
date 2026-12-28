@@ -203,6 +203,66 @@ def make_plan(topics, minutes, days, project):
                 "reproduce a bug from a fresh setup",
             ]
             challenge = challenges[order[:w].count(topic) - 1]
+            advanced = {
+                "Docker": [
+                    (
+                        "trace an incorrect port mapping",
+                        "Save container logs and a successful health request.",
+                        "What maps host traffic to a container port?",
+                        "Port publishing",
+                        "A volume",
+                        "A build label",
+                    ),
+                    (
+                        "restore data after restarting the container",
+                        "Show the same record before and after recreating the container.",
+                        "Which resource persists data across container replacements?",
+                        "Named volume",
+                        "Process ID",
+                        "Image tag",
+                    ),
+                ],
+                "REST": [
+                    (
+                        "paginate an empty response",
+                        "Test the first, last and empty pages.",
+                        "What status fits a successful JSON list response?",
+                        "200",
+                        "404",
+                        "503",
+                    ),
+                    (
+                        "return a useful error when a dependency times out",
+                        "Save the error body and the retry behavior.",
+                        "Which code signals temporary service unavailability?",
+                        "503",
+                        "201",
+                        "400",
+                    ),
+                ],
+                "Kubernetes": [
+                    (
+                        "repair a Service selector mismatch",
+                        "Show endpoints before and after the label fix.",
+                        "What connects a Service with matching Pods?",
+                        "Selector",
+                        "Container image",
+                        "Namespace name alone",
+                    )
+                ],
+            }
+            if topic in advanced and order[:w].count(topic) <= len(advanced[topic]):
+                challenge, proof, question, answer, a, b = advanced[topic][
+                    order[:w].count(topic) - 1
+                ]
+                options = [answer, a, b]
+                options = options[offset:] + options[:offset]
+                work[3] = ("Verify", f"Test how to {challenge}.", proof)
+                work[4] = (
+                    "Review",
+                    "Explain the failure and the recovery in your own words.",
+                    proof,
+                )
             work[1] = (
                 "Design",
                 f"Plan how to {challenge}.",

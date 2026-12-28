@@ -1,8 +1,9 @@
 """Local text extraction, evidence checks and a goal-specific study plan."""
 
-import io, re
+import os, re, sys, subprocess
+from pathlib import Path
 from urllib.parse import quote_plus
-from pypdf import PdfReader
+
 from .catalog import EXERCISES, ROLES, SKILLS, ALIASES, RESOURCES, BRIEFS
 from .parser import clean, skills, sections, projects
 from .careers import recommendations
@@ -18,10 +19,33 @@ def read_resume(file):
     if not file.filename.lower().endswith(".pdf") or not data.startswith(b"%PDF-"):
         raise ValueError("Upload a text PDF or UTF-8 TXT file.")
     try:
-        pdf = PdfReader(io.BytesIO(data))
-        if pdf.is_encrypted or len(pdf.pages) > 12:
-            raise ValueError()
-        return "\n".join(page.extract_text() or "" for page in pdf.pages)
+        import pypdf
+
+        safe_env = {
+            k: os.environ[k]
+            for k in (
+                "PATH",
+                "SystemRoot",
+                "WINDIR",
+                "LANG",
+                "LD_LIBRARY_PATH",
+                "PYTHONPATH",
+                "TEMP",
+                "TMP",
+            )
+            if k in os.environ
+        }
+        safe_env["PYTHONPATH"] = str(Path(pypdf.__file__).resolve().parents[1])
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).with_name("pdf_worker.py"))],
+            input=data,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            env=safe_env,
+            timeout=10,
+            check=True,
+        )
+        return result.stdout.decode("utf-8")
     except Exception:
         raise ValueError(
             "Choose an unlocked PDF of up to 12 pages, or paste the text."
@@ -114,10 +138,12 @@ def analyze(text, role, company, jd, minutes, days=60):
     )
     if "Kubernetes" in topics and "Docker" not in found and "Docker" not in topics:
         topics.insert(0, "Docker")
-    base = next(
-        (item["name"] for item in portfolio if "resume" in item["description"].lower()),
-        portfolio[0]["name"] if portfolio else "a portfolio app",
-    )
+
+    def relevance(item):
+        used = set(skills(item["description"] + " " + " ".join(item["bullets"])))
+        return len(used.intersection(requested)), len(used.intersection(matched))
+
+    base = max(portfolio, key=relevance)["name"] if portfolio else "a portfolio app"
     brief = (
         (
             f"Extend {base} with "

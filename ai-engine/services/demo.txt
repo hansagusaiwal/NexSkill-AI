@@ -1,0 +1,14 @@
+Aarav Mehta
+aarav@example.com
+EDUCATION
+BSc Computer Science, 2025
+SKILLS
+HTML, CSS, JavaScript, React, Node.js, Git, REST APIs, SQL
+PROJECTS
+Teamboard – Volunteer project tracker
+Built a React project tracker for 12 volunteers and reduced duplicate requests by 22%.
+Designed responsive web pages and integrated a REST API with Node.js and SQLite.
+EXPERIENCE
+Developed a web dashboard for a volunteer team. Tested features across three browsers.
+CERTIFICATIONS
+Web fundamentals workshop

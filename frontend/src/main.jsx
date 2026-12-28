@@ -23,6 +23,10 @@ import {
 } from "lucide-react";
 import { Upload, Report, Plan, Mentor, Practice, Archive } from "./Workspace";
 import "./style.css";
+import "./landing.css";
+import { Access, DeleteAccount } from "./Access";
+import { Home, Privacy } from "./Home";
+import { guestAction } from "./guest";
 
 const tabs = {
   Overview: LayoutDashboard,
@@ -77,149 +81,84 @@ function ProfileFields({ data }) {
     </>
   );
 }
-function Login({ data, act, google }) {
-  const [register, set] = useState(true);
-  const invited = data.inviteOnly ?? data.hosted;
-  return (
-    <main className="welcome">
-      <section className="hero">
-        <Brand />
-        <div>
-          <span className="eyebrow">
-            <span className="spark" /> CAREER STUDIO / 3.0
-          </span>
-          <h1>
-            From résumé
-            <br />
-            to <em>roadmap.</em>
-          </h1>
-          <p>
-            Find the skills your next role needs. Turn a real job description
-            into a study plan and practise with your own project examples.
-          </p>
-        </div>
-        <div className="journey">
-          {[
-            [ScanLine, "Analyse"],
-            [Target, "Prioritise"],
-            [Map, "Practise"],
-          ].map(([Icon, name]) => (
-            <div key={name}>
-              <Icon />
-              {name}
-            </div>
-          ))}
-        </div>
-        <small>
-          <ShieldCheck size={18} />{" "}
-          {data.hosted
-            ? invited
-              ? "Private demo · Google sign-in"
-              : "Email or Google sign-in"
-            : "Local résumé analysis · Optional Google login"}
-        </small>
-      </section>
-      <section className="access">
-        <form
-          className="panel"
-          onSubmit={(e) => act(e, register ? "register" : "login")}
-        >
-          {!invited && (
-            <>
-              <div className="switch">
-                {["Create account", "Sign in"].map((v, i) => (
-                  <button
-                    type="button"
-                    key={v}
-                    className={register === !i ? "selected" : ""}
-                    onClick={() => set(!i)}
-                  >
-                    {v}
-                  </button>
-                ))}
-              </div>
-              <h2>{register ? "Set up your workspace" : "Welcome back"}</h2>
-            </>
-          )}
-          {invited && (
-            <>
-              <h2>Invited accounts only</h2>
-              <p>
-                Use the sample résumé. Extracted text, reports, chat and
-                practice answers are stored online until you delete the report
-                in History. Your account remains.
-              </p>
-            </>
-          )}
-          <button
-            type="button"
-            className="outline wide google"
-            onClick={() => google(false)}
-          >
-            Sign in with Google
-          </button>
-          {!data.firebase && (
-            <small>Google setup pending · See docs/GOOGLE.md</small>
-          )}
-          {!invited && (
-            <>
-              <p>Or use your email and password</p>
-              {register && <ProfileFields data={data} />}
-              <label>
-                Email
-                <input
-                  required
-                  type="email"
-                  name="email"
-                  autoComplete="username"
-                  placeholder="you@example.com"
-                />
-              </label>
-              <label>
-                Password
-                <input
-                  required
-                  type="password"
-                  autoComplete={register ? "new-password" : "current-password"}
-                  minLength="8"
-                  maxLength="200"
-                  name="password"
-                  placeholder="At least 8 characters"
-                />
-              </label>
-              <button className="primary wide">
-                {register ? "Create workspace" : "Sign in"}{" "}
-                <ArrowRight size={18} />
-              </button>
-            </>
-          )}
-          {data.hosted && !invited && (
-            <small>
-              Reports, extracted résumé text, chats and practice answers are
-              stored online. Delete reports in History.
-            </small>
-          )}
-        </form>
-      </section>
-    </main>
-  );
-}
 async function api(path, body) {
   const response = await fetch(
     "/api/" + path,
     body ? { method: "POST", body, headers: { "X-NexSkill": "1" } } : {},
   );
-  const out = await response.json();
+  const out = await response.json().catch(() => {
+    throw Error(
+      response.status === 413
+        ? "Choose a file under 4 MB."
+        : "Service unavailable. Please try again.",
+    );
+  });
+  if (
+    response.status === 401 &&
+    !["login", "google", "email", "account/delete"].includes(path)
+  ) {
+    location.replace("/#signin");
+    location.reload();
+    throw Error("Session expired.");
+  }
   if (!response.ok) throw Error(out.error || "Request failed");
   return out;
 }
 function App() {
+  const current = () =>
+    ({
+      signin: "login",
+      signup: "register",
+      privacy: "privacy",
+      reset: "reset",
+    })[location.hash.slice(1)] || "home";
+  const [view, show] = useState(current);
+
+  function nav(name) {
+    const route = { login: "signin", register: "signup" }[name] || name;
+    if (name === "home") history.replaceState(null, "", location.pathname);
+    else location.hash = route;
+    show(name);
+    warn("");
+    window.scrollTo(0, 0);
+  }
+  useEffect(() => {
+    const route = () => show(current());
+    window.addEventListener("hashchange", route);
+    return () => window.removeEventListener("hashchange", route);
+  }, []);
+
   const [data, setData] = useState(null),
     [r, setReport] = useState(null),
     [page, setPage] = useState("Overview"),
     [menu, toggle] = useState(false),
     [error, warn] = useState(""),
     [busy, wait] = useState(false);
+  const guest = !!data?.guest;
+  const mode =
+    (view === "reset" && (!data?.hosted || data?.inviteOnly)) ||
+    (view === "register" && data?.inviteOnly)
+      ? "login"
+      : view;
+  function demo() {
+    run(async () => {
+      const sample = await api("demo");
+      setData({
+        ...data,
+        guest: true,
+        user: { name: "Guest", goal: sample.role, minutes: sample.minutes },
+        history: [],
+      });
+      setReport(sample);
+      go("Overview");
+    });
+  }
+  function leave(target = "home") {
+    setData({ ...data, user: null, guest: false });
+    setReport(null);
+    toggle(false);
+    nav(target);
+  }
   const [dark, theme] = useState(localStorage.theme === "dark");
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -245,6 +184,7 @@ function App() {
   }
   async function load(state, id) {
     const current = id || state.history?.[0]?.id;
+    if (state.user) nav("home");
     setReport(current ? await api("report/" + current) : null);
     setData(state);
     go(current ? "Overview" : "New analysis");
@@ -256,7 +196,14 @@ function App() {
     e?.preventDefault();
     const body = e ? new FormData(e.currentTarget) : new FormData();
     run(async () => {
+      if (guest) {
+        const updated = await guestAction(api, r, path, body);
+        setReport(updated);
+        if (path.endsWith("/chat")) e.target.reset();
+        return;
+      }
       const out = await api(path, body);
+      if (path === "logout") nav("home");
       if (["login", "register", "logout"].includes(path))
         localStorage.setItem("nexskill-auth", Date.now().toString());
       if (path === "upload") {
@@ -326,46 +273,81 @@ function App() {
         </div>
       )}
       {!data ? (
-        <p>Opening workspace…</p>
+        <p role="status" className="boot">
+          {error
+            ? "Unable to connect. Refresh to retry."
+            : "Opening workspace…"}
+        </p>
       ) : !u ? (
-        <Login {...props} />
+        view === "home" ? (
+          <Home {...{ Brand, data, nav, demo }} />
+        ) : view === "privacy" ? (
+          <Privacy {...{ data, nav }} />
+        ) : (
+          <Access
+            {...{
+              Brand,
+              ProfileFields,
+              data,
+              mode,
+              nav,
+              run,
+              api,
+              load,
+              go,
+            }}
+          />
+        )
       ) : (
         <div className="shell">
           {menu && <div className="veil" onClick={() => toggle(false)} />}
           <aside className={menu ? "open" : ""}>
             <Brand />
-            <button className="add" onClick={() => go("New analysis")}>
+            <button
+              className="add"
+              onClick={() =>
+                guest
+                  ? leave(data.inviteOnly ? "login" : "register")
+                  : go("New analysis")
+              }
+            >
               <Plus size={19} />
-              New analysis
+              {guest ? "Get started" : "New analysis"}
             </button>
             <small>WORKSPACE</small>
-            {Object.entries(tabs).map(([v, Icon]) => (
-              <button
-                key={v}
-                disabled={!r && !["History", "Settings"].includes(v)}
-                className={page === v ? "active" : ""}
-                onClick={() => go(v)}
-              >
-                <Icon size={19} />
-                {v}
-              </button>
-            ))}
+            {Object.entries(tabs)
+              .filter(
+                ([name]) => !guest || !["History", "Settings"].includes(name),
+              )
+              .map(([v, Icon]) => (
+                <button
+                  key={v}
+                  disabled={!r && !["History", "Settings"].includes(v)}
+                  className={page === v ? "active" : ""}
+                  onClick={() => go(v)}
+                >
+                  <Icon size={19} />
+                  {v}
+                </button>
+              ))}
             <div className="account">
               <b>{u.name[0].toUpperCase()}</b>
               <div>
                 {u.name}
                 <small>
-                  {data.linked
-                    ? "Google linked"
+                  {guest
+                    ? "Sample workspace"
                     : data.hosted
-                      ? "Email account"
-                      : "Local account"}
+                      ? "Verified account"
+                      : data.linked
+                        ? "Google linked"
+                        : "Local account"}
                 </small>
               </div>
               <button
                 title="Sign out"
                 aria-label="Sign out"
-                onClick={() => act(null, "logout")}
+                onClick={() => (guest ? leave() : act(null, "logout"))}
               >
                 <LogOut size={18} />
               </button>
@@ -383,12 +365,21 @@ function App() {
               <strong>{page}</strong>
               <span className="spacer" />
               <small>
-                <span className="spark" /> Studio 3.0
+                <span className="spark" /> Studio 3.1
               </small>
               <button aria-label="Toggle theme" onClick={() => theme(!dark)}>
                 {dark ? <Sun /> : <Moon size={19} />}
               </button>
             </header>
+            {guest && (
+              <div className="guest">
+                <span>
+                  Guest demo · Sample data only. Progress clears on exit or
+                  refresh.
+                </span>
+                <button onClick={() => leave()}>Exit demo</button>
+              </div>
+            )}
             <div className="content" key={page + (r?.id || 0)}>
               {page === "New analysis" && <Upload {...props} />}
               {page === "Overview" && r && <Report {...props} />}
@@ -397,30 +388,38 @@ function App() {
               {page === "Practice" && r && <Practice {...props} />}
               {page === "History" && <Archive {...props} />}
               {page === "Settings" && (
-                <form
-                  className="panel narrow"
-                  onSubmit={(e) => act(e, "profile")}
-                >
-                  <h2>Profile settings</h2>
-                  <p>{u.email} · Changes apply to new analyses.</p>
-                  <div>
-                    {data.linked ? (
-                      <p>Google account linked</p>
-                    ) : (
-                      <button
-                        type="button"
-                        className="outline"
-                        onClick={() => google(true)}
-                      >
-                        Link Google account
-                      </button>
-                    )}
-                  </div>
-                  <ProfileFields data={data} />
-                  <button className="primary">
-                    Save changes <ArrowUpRight size={18} />
-                  </button>
-                </form>
+                <>
+                  <form
+                    className="panel narrow"
+                    onSubmit={(e) => act(e, "profile")}
+                  >
+                    <h2>Profile settings</h2>
+                    <p>{u.email} · Changes apply to new analyses.</p>
+                    <div>
+                      {data.hosted ? (
+                        <p>
+                          Verified with{" "}
+                          {data.method === "password" ? "email" : "Google"}
+                        </p>
+                      ) : data.linked ? (
+                        <p>Google account linked</p>
+                      ) : (
+                        <button
+                          type="button"
+                          className="outline"
+                          onClick={() => google(true)}
+                        >
+                          Link Google account
+                        </button>
+                      )}
+                    </div>
+                    <ProfileFields data={data} />
+                    <button className="primary">
+                      Save changes <ArrowUpRight size={18} />
+                    </button>
+                  </form>
+                  <DeleteAccount {...{ data, api, run }} />
+                </>
               )}
             </div>
           </main>

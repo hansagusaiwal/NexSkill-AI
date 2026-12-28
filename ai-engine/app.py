@@ -1,8 +1,9 @@
 """Single origin for the React build, local analysis and per-user SQLite records."""
 
-import os, json, secrets, sqlite3, re
+import os, json, secrets, sqlite3, re, hmac
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
+from services.demo import workspace
 from flask import Flask, request, session, abort, g, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.exceptions import HTTPException
@@ -16,16 +17,18 @@ ROOT = Path(__file__).resolve().parent
 HOSTED = os.getenv("NEXSKILL_HOSTED") == "1" or os.getenv("VERCEL") == "1"
 PUBLIC_LOGIN = HOSTED and os.getenv("NEXSKILL_PUBLIC_LOGIN") == "1"
 INVITE_ONLY = HOSTED and not PUBLIC_LOGIN
-ALLOWED = {v.strip().lower() for v in os.getenv("ALLOWED_EMAILS","").split(",") if v.strip()}
+ALLOWED = {
+    v.strip().lower() for v in os.getenv("ALLOWED_EMAILS", "").split(",") if v.strip()
+}
 if HOSTED:
     from services.cloud import Database, limit_auth
-app = Flask(
-    __name__, static_folder=str(ROOT.parent / "public"), static_url_path=""
-)
+app = Flask(__name__, static_folder=str(ROOT.parent / "public"), static_url_path="")
 app.config.update(
     SECRET_KEY=os.getenv("NEXSKILL_SECRET") if HOSTED else secrets.token_hex(32),
     MAX_CONTENT_LENGTH=6 * 1024**2,
-    SESSION_COOKIE_NAME="nexskill_session",
+    SESSION_COOKIE_NAME="nexskill_v31" if HOSTED else "nexskill_session",
+    PERMANENT_SESSION_LIFETIME=timedelta(minutes=60) if HOSTED else timedelta(days=1),
+    SESSION_REFRESH_EACH_REQUEST=False,
     SESSION_COOKIE_SAMESITE="Strict",
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SECURE=HOSTED or os.getenv("HTTPS_ONLY") == "1",
@@ -63,24 +66,66 @@ def close(_):
         g.db.close()
 
 
+def local_binding(uid):
+    # Existing SQLite databases can reuse deleted row IDs.
+    row = db().execute("SELECT password FROM users WHERE id=?", (uid,)).fetchone()
+    if not row:
+        return None
+    return hmac.digest(
+        app.secret_key.encode(), row["password"].encode(), "sha256"
+    ).hex()
+
+
 @app.before_request
 def guard():
-    if HOSTED and request.path.startswith("/api/"):
-        if not (len(app.secret_key or "") >= 32 and (PUBLIC_LOGIN or ALLOWED) and google_login.config()
-                and os.getenv("DATABASE_URL")):
-            abort(503, "Configure Vercel production variables, then redeploy.")
-        if PUBLIC_LOGIN and request.method == "POST" and request.path in (
-            "/api/login", "/api/register", "/api/google"
-        ):
-            limit_auth(db(), app.secret_key)
-        if INVITE_ONLY and request.path in ("/api/login", "/api/register"):
-            abort(403, "Use your invited Google account.")
-        if INVITE_ONLY and session.get("uid") and session.get("email") not in ALLOWED:
+    if not HOSTED and session.get("uid") and request.path.startswith("/api/"):
+        binding = local_binding(session["uid"])
+        if not binding or session.get("binding") != binding:
             session.clear()
     if request.method != "GET" and request.headers.get("X-NexSkill") != "1":
         abort(403)
+    if HOSTED and request.path.startswith("/api/"):
+        if (
+            session.get("uid")
+            and request.path != "/api/logout"
+            and not db()
+            .execute("SELECT id FROM users WHERE id=?", (session["uid"],))
+            .fetchone()
+        ):
+            session.clear()
+        if not (
+            len(app.secret_key or "") >= 32
+            and (PUBLIC_LOGIN or ALLOWED)
+            and google_login.config()
+            and os.getenv("DATABASE_URL")
+        ):
+            abort(503, "Check production configuration and redeploy.")
+        if request.path in ("/api/login", "/api/register"):
+            abort(403, "Use verified Firebase sign-in.")
+        if INVITE_ONLY and (
+            session.get("email") not in ALLOWED or session.get("method") != "google.com"
+        ):
+            session.clear()
+        if request.method == "POST" and request.path in (
+            "/api/google",
+            "/api/email",
+            "/api/account/delete",
+        ):
+            limit_auth(db(), app.secret_key)
+    if request.path in (
+        "/api/demo",
+        "/api/demo/chat",
+        "/api/demo/practice",
+        "/api/demo/task",
+    ):
+        if request.content_length and request.content_length > 24000:
+            abort(413)
+        if HOSTED and request.method == "POST":
+            limit_auth(db(), app.secret_key, "demo", 90)
+        return
     if request.path.startswith("/api/") and request.path not in [
         "/api/google",
+        "/api/email",
         "/api/login",
         "/api/register",
         "/api/health",
@@ -88,6 +133,11 @@ def guard():
     ]:
         if not session.get("uid"):
             abort(401)
+        if HOSTED and request.method == "POST":
+            if request.path == "/api/upload":
+                limit_auth(db(), app.secret_key, "uploads", 10)
+            else:
+                limit_auth(db(), app.secret_key, "workspace", 120)
 
 
 @app.after_request
@@ -163,33 +213,44 @@ def login():
         name, role, minutes = profile()
         password_hash = generate_password_hash(password)
         with db():
-            if HOSTED:
-                db().execute("SELECT pg_advisory_xact_lock(hashtext(?))", (email,))
-            created = db().execute(
-                "INSERT INTO users(name,email,password,goal,minutes) VALUES(?,?,?,?,?) "
-                "ON CONFLICT(email) DO NOTHING RETURNING id",
-                (name, email, password_hash, role, minutes),
-            ).fetchone()
+            created = (
+                db()
+                .execute(
+                    "INSERT INTO users(name,email,password,goal,minutes) VALUES(?,?,?,?,?) "
+                    "ON CONFLICT(email) DO NOTHING RETURNING id",
+                    (name, email, password_hash, role, minutes),
+                )
+                .fetchone()
+            )
             if not created:
-                abort(409, "This account already exists. Sign in with your original method.")
+                abort(
+                    409,
+                    "This account already exists. Sign in with your original method.",
+                )
         session.clear()
         session["uid"] = created["id"]
+        session["binding"] = local_binding(created["id"])
         return state()
     user = db().execute("SELECT * FROM users WHERE email=?", (email,)).fetchone()
     if not user or not check_password_hash(user["password"], password):
         abort(401, "Incorrect email or password.")
     session.clear()
     session["uid"] = user["id"]
+    session["binding"] = local_binding(user["id"])
     return state()
 
 
+@app.post("/api/email")
 @app.post("/api/google")
 def google():
+    provider = "password" if request.path == "/api/email" else "google.com"
+    if provider == "password" and not PUBLIC_LOGIN:
+        abort(403, "Email sign-in is disabled here.")
     cfg = google_login.config()
     if not cfg:
         abort(503, "Configure firebase.web.json before using Google.")
     project = cfg["projectId"]
-    uid, email, name = google_login.identity(field("token", 16000), project)
+    uid, email, name = google_login.identity(field("token", 16000), project, provider)
     if INVITE_ONLY and email not in ALLOWED:
         abort(403, "This demo requires an invited Google account.")
     link = request.form.get("link") == "yes"
@@ -220,6 +281,25 @@ def google():
                     "SELECT 1 FROM identities WHERE owner=?", (owner,)
                 ).fetchone():
                     abort(409, "This workspace already has a Google identity.")
+            elif existing and HOSTED:
+                # A verified mailbox alone cannot claim a 3.0 workspace.
+                owner = existing["id"]
+                if connection.execute(
+                    "SELECT 1 FROM identities WHERE owner=?", (owner,)
+                ).fetchone():
+                    abort(
+                        409,
+                        "This email is already connected to another Firebase identity. Use your original sign-in method.",
+                    )
+                old = request.form.get("legacy", "")
+                stored = connection.execute(
+                    "SELECT password FROM users WHERE id=?", (owner,)
+                ).fetchone()["password"]
+                if not old or len(old) > 200 or not check_password_hash(stored, old):
+                    return dict(legacyRequired=True)
+                connection.execute(
+                    "UPDATE users SET password=? WHERE id=?", ("firebase-only", owner)
+                )
             elif existing:
                 abort(
                     409,
@@ -231,7 +311,11 @@ def google():
                     (
                         name,
                         email,
-                        generate_password_hash(secrets.token_urlsafe(48)),
+                        (
+                            "firebase-only"
+                            if HOSTED
+                            else generate_password_hash(secrets.token_urlsafe(48))
+                        ),
                         next(iter(ROLES)),
                         45,
                     ),
@@ -241,7 +325,54 @@ def google():
             )
     session.clear()
     session["uid"] = owner
+    if not HOSTED:
+        session["binding"] = local_binding(owner)
     session["email"] = email
+    session["method"] = provider
+    session.permanent = HOSTED
+    return state()
+
+
+@app.post("/api/account/delete")
+def remove_account():
+    if field("confirm", 10) != "DELETE":
+        abort(400, "Type DELETE to confirm.")
+    owner = session["uid"]
+    conn = db()
+    with conn:
+        row = conn.execute(
+            "SELECT email,password FROM users WHERE id=?", (owner,)
+        ).fetchone()
+        if not row:
+            abort(401)
+        if session.get("method") in ("google.com", "password"):
+            cfg = google_login.config()
+            if not cfg:
+                abort(503)
+            token = field("token", 16000)
+            uid, email, _ = google_login.identity(
+                token, cfg["projectId"], session["method"]
+            )
+            linked = conn.execute(
+                "SELECT owner FROM identities WHERE project=? AND uid=?",
+                (cfg["projectId"], uid),
+            ).fetchone()
+            if not linked or linked["owner"] != owner:
+                abort(403, "Use the same sign-in account.")
+            if HOSTED:
+                google_login.delete_identity(token, cfg["apiKey"])
+        elif HOSTED or not check_password_hash(
+            row["password"], request.form.get("password", "")
+        ):
+            abort(403, "Check your password.")
+        conn.execute(
+            "DELETE FROM activity WHERE report_id IN (SELECT id FROM reports WHERE owner=?)",
+            (owner,),
+        )
+        conn.execute("DELETE FROM reports WHERE owner=?", (owner,))
+        conn.execute("DELETE FROM identities WHERE owner=?", (owner,))
+        conn.execute("DELETE FROM users WHERE id=?", (owner,))
+    session.clear()
     return state()
 
 
@@ -264,21 +395,31 @@ def save_profile():
 @app.get("/api/state")
 def state():
     uid = session.get("uid")
-    user = (
+    user = uid and (
         db()
         .execute("SELECT name,email,goal,minutes FROM users WHERE id=?", (uid,))
         .fetchone()
     )
     if not user:
-        return dict(hosted=HOSTED, inviteOnly=INVITE_ONLY, roles=list(ROLES), user=None, firebase=google_login.config())
+        return dict(
+            hosted=HOSTED,
+            inviteOnly=INVITE_ONLY,
+            roles=list(ROLES),
+            user=None,
+            firebase=google_login.config(),
+        )
     history_query = """SELECT id,created,body::json->>'role' AS role,
     (body::json->>'coverage')::int AS coverage,body::json->>'company' AS company
     FROM reports WHERE owner=? ORDER BY id DESC"""
     history = [
         dict(row)
         for row in db().execute(
-            history_query if HOSTED else """SELECT id,created,json_extract(body,'$.role') role,
-      json_extract(body,'$.coverage') coverage,json_extract(body,'$.company') company FROM reports WHERE owner=? ORDER BY id DESC""",
+            (
+                history_query
+                if HOSTED
+                else """SELECT id,created,json_extract(body,'$.role') role,
+      json_extract(body,'$.coverage') coverage,json_extract(body,'$.company') company FROM reports WHERE owner=? ORDER BY id DESC"""
+            ),
             (uid,),
         )
     ]
@@ -286,10 +427,13 @@ def state():
         db().execute("SELECT 1 FROM identities WHERE owner=?", (uid,)).fetchone()
     )
     return dict(
-        hosted=HOSTED, inviteOnly=INVITE_ONLY, roles=list(ROLES),
+        hosted=HOSTED,
+        inviteOnly=INVITE_ONLY,
+        roles=list(ROLES),
         user=dict(user),
         history=history,
         linked=linked,
+        method=session.get("method", "local"),
         firebase=google_login.config(),
     )
 
@@ -313,7 +457,9 @@ def report(i):
         db().execute("SELECT payload FROM activity WHERE report_id=?", (i,)).fetchone()
     )
     work = (
-        json.loads(saved["payload"]) if saved else dict(attempts=[], evidence={}, revisions={})
+        json.loads(saved["payload"])
+        if saved
+        else dict(attempts=[], evidence={}, revisions={})
     )
     return dict(
         **body,
@@ -392,6 +538,17 @@ def delete(i):
 @app.post("/api/report/<int:i>/task")
 def task(i):
     r = report(i)
+    apply_task(r)
+    save_work(i, r["work"])
+    with db():
+        db().execute(
+            "UPDATE reports SET done=? WHERE id=? AND owner=?",
+            (json.dumps(r["done"]), i, session["uid"]),
+        )
+    return report(i)
+
+
+def apply_task(r):
     key = field("id", 3)
     if key not in [str(t["id"]) for t in r["plan"]]:
         abort(400)
@@ -403,7 +560,8 @@ def task(i):
             abort(400, "Complete this week’s practice tasks before the checkpoint.")
         if field("answer", 300) != item["quiz"]["answer"]:
             work["revisions"][key] = item["topic"]
-            save_work(i, work)
+            if r["id"] != "demo":
+                save_work(r["id"], work)
             abort(400, "Review the first lesson of this week and retry the checkpoint.")
         note = field("evidence", 500)
         if len(note) < 12:
@@ -419,13 +577,38 @@ def task(i):
 
     else:
         r["done"][key] = datetime.now().date().isoformat()
-    save_work(i, work)
-    with db():
-        db().execute(
-            "UPDATE reports SET done=? WHERE id=? AND owner=?",
-            (json.dumps(r["done"]), i, session["uid"]),
-        )
-    return report(i)
+
+
+@app.get("/api/demo")
+def demo():
+    return workspace()
+
+
+@app.post("/api/demo/<action>")
+def demo_action(action):
+    r = workspace()
+    ids = {str(t["id"]) for t in r["plan"]}
+    r["done"] = {
+        key: datetime.now().date().isoformat()
+        for key in field("completed", 300, False).split(",")
+        if key in ids
+    }
+    if action == "task":
+        apply_task(r)
+        return dict(done=r["done"], evidence=r["work"]["evidence"])
+    if action == "practice":
+        idx = int(field("index", 3))
+        if not 0 <= idx < len(r["cards"]):
+            abort(400)
+        return evaluate(r["cards"][idx], field("answer", 3000))
+    if action != "chat":
+        abort(404)
+    intents = request.form.getlist("intent")[-5:]
+    r["chat"] = [dict(intent=t[:110]) for t in intents]
+    intent, reply = respond(
+        r, field("question", 600), r["done"], intents[-1] if intents else ""
+    )
+    return dict(intent=intent, reply=reply)
 
 
 def save_work(i, work):
