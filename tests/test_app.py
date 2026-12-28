@@ -256,6 +256,91 @@ class Tests(unittest.TestCase):
             self.post("report/" + str(r["id"]) + "/delete").get_json()["history"], []
         )
 
+    def test_guest(self):
+        anon = app.test_client()
+        sample = anon.get("/api/demo").get_json()
+        self.assertEqual(sample["coverage"], 73)
+        self.assertEqual(sample["jobScore"], 60)
+        self.assertEqual(anon.get("/api/report/1").status_code, 401)
+        self.assertEqual(
+            anon.post("/api/upload", headers=HEAD, data={"text": SAMPLE}).status_code,
+            401,
+        )
+        self.assertIn(
+            "0",
+            anon.post("/api/demo/task", data=dict(id="0"), headers=HEAD).get_json()[
+                "done"
+            ],
+        )
+        self.assertEqual(anon.get("/api/demo").get_json()["done"], {})
+        self.assertIn(
+            "Teamboard",
+            anon.post(
+                "/api/demo/chat",
+                data=dict(question="Which project is strongest?"),
+                headers=HEAD,
+            ).get_json()["reply"],
+        )
+        self.assertEqual(
+            anon.post(
+                "/api/demo/practice",
+                data=dict(index="0", answer="unrelated"),
+                headers=HEAD,
+            ).get_json()["score"],
+            0,
+        )
+
+    def test_demo_invalid(self):
+        self.assertEqual(self.post("demo/task", id="999").status_code, 400)
+        self.assertEqual(
+            self.post("demo/practice", index="99", answer="test").status_code, 400
+        )
+        self.assertEqual(self.post("demo/chat", question="a" * 601).status_code, 400)
+
+    def test_delete_account(self):
+        r = self.create()
+        self.assertEqual(
+            self.post("account/delete", confirm="DELETE", password="wrong").status_code,
+            403,
+        )
+        self.assertEqual(
+            self.post(
+                "account/delete", confirm="DELETE", password="test-only-99"
+            ).status_code,
+            200,
+        )
+        self.assertEqual(
+            self.client.get("/api/report/" + str(r["id"])).status_code, 401
+        )
+        self.assertEqual(
+            self.post(
+                "login",
+                email=self._testMethodName + "@example.org",
+                password="test-only-99",
+            ).status_code,
+            401,
+        )
+
+    def test_mentor_review(self):
+        r = self.create()
+        path = f"report/{r['id']}/"
+        self.post(
+            path + "practice", index="0", answer="I used Docker to build a container."
+        )
+        self.assertIn(
+            "/100",
+            self.post(path + "chat", question="Review my last answer").get_json()[
+                "chat"
+            ][-1]["reply"],
+        )
+
+    def test_oversize_resume(self):
+        from types import SimpleNamespace
+
+        oversized = SimpleNamespace(filename="big.pdf", read=lambda: b"a" * (4 * 1024**2 + 1))
+        with self.assertRaisesRegex(ValueError, "4 MB"):
+            read_resume(oversized)
+
     def test_assets(self):
         self.assertEqual(self.client.get("/api/health").get_json()["status"], "ok")
         with self.client.get("/") as page:

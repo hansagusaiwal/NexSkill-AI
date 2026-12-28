@@ -1,4 +1,26 @@
 soc,task_id,text,family
+15-1211.00,20950,Troubleshoot program and system malfunctions to restore normal functioning.,Software & QA
+15-1211.00,3464,"Provide staff and users with assistance solving computer-related problems, such as malfunctions and program problems.",Software & QA
+15-1211.00,3465,"Test, maintain, and monitor computer programs and systems, including coordinating the installation of computer programs and systems.",Software & QA
+15-1211.00,3482,"Use the computer in the analysis and solution of business problems, such as development of integrated production and inventory control and cost analysis systems.",Software & QA
+15-1211.00,3468,Coordinate and link the computer systems within an organization to increase compatibility so that information can be shared.,Software & QA
+15-1211.00,3466,"Use object-oriented programming languages, as well as client and server applications development processes and multimedia and Internet technology.",Software & QA
+15-1211.00,3474,"Analyze information processing or computation needs and plan and design computer systems, using techniques such as structured analysis, data modeling, and information engineering.",Software & QA
+15-1211.00,3469,Consult with management to ensure agreement on system principles.,Software & QA
+15-1211.00,3484,Specify inputs accessed by the system and plan the distribution and use of the results.,Software & QA
+15-1211.00,3470,Expand or modify system to serve new purposes or improve work flow.,Software & QA
+15-1211.00,3473,Train staff and users to work with computer systems and programs.,Software & QA
+15-1211.00,3475,Assess the usefulness of pre-developed application packages and adapt them to a user environment.,Software & QA
+15-1211.00,3472,Determine computer software or hardware needed to set up or alter systems.,Software & QA
+15-1211.00,3480,"Read manuals, periodicals, and technical reports to learn how to develop programs that meet staff and user requirements.",Software & QA
+15-1211.00,3477,"Develop, document, and revise system design procedures, test procedures, and quality standards.",Software & QA
+15-1211.00,3479,Recommend new equipment or software packages.,Software & QA
+15-1211.00,3476,Define the goals of the system and devise flow charts and diagrams describing logical operational steps of programs.,Software & QA
+15-1211.00,3467,Confer with clients regarding the nature of the information processing or computation needs a computer program is to address.,Software & QA
+15-1211.00,3478,"Review and analyze computer printouts and performance indicators to locate code problems, and correct errors by correcting codes.",Software & QA
+15-1211.00,3471,"Interview or survey workers, observe job performance, or perform the job to determine what information is processed and how it is processed.",Software & QA
+15-1211.00,3481,Supervise computer programmers or other systems analysts or serve as project leaders for particular systems projects.,Software & QA
+15-1211.00,3483,Prepare cost-benefit and return-on-investment analyses to aid in decisions on system implementation.,Software & QA
 15-1212.00,5314,"Develop plans to safeguard computer files against accidental or unauthorized modification, destruction, or disclosure and to meet emergency data processing needs.",Information security
 15-1212.00,5316,Monitor current reports of computer viruses to determine when to update virus protection systems.,Information security
 15-1212.00,5321,Encrypt data transmissions and erect firewalls to conceal confidential information as it is being transmitted and to keep out tainted digital transfers.,Information security
@@ -36,6 +58,22 @@ soc,task_id,text,family
 15-1231.00,19011,Research hardware or software products to meet technical networking or security needs.,IT infrastructure
 15-1231.00,19005,"Create or revise user instructions, procedures, or manuals.",IT infrastructure
 15-1231.00,19012,Run monthly network reports.,IT infrastructure
+15-1232.00,1285,Oversee the daily performance of computer systems.,IT infrastructure
+15-1232.00,1286,"Set up equipment for employee use, performing or ensuring proper installation of cables, operating systems, or appropriate software.",IT infrastructure
+15-1232.00,1288,"Read technical manuals, confer with users, or conduct computer diagnostics to investigate and resolve problems or to provide technical assistance and support.",IT infrastructure
+15-1232.00,1282,Answer user inquiries regarding computer software or hardware operation to resolve problems.,IT infrastructure
+15-1232.00,1284,"Install and perform minor repairs to hardware, software, or peripheral equipment, following design or installation specifications.",IT infrastructure
+15-1232.00,1289,"Confer with staff, users, and management to establish requirements for new systems or modifications.",IT infrastructure
+15-1232.00,1283,Enter commands and observe system functioning to verify correct operations and detect errors.,IT infrastructure
+15-1232.00,1287,"Maintain records of daily data communication transactions, problems and remedial actions taken, or installation activities.",IT infrastructure
+15-1232.00,1291,Refer major hardware or software problems or defective products to vendors or technicians for service.,IT infrastructure
+15-1232.00,1292,"Prepare evaluations of software or hardware, and recommend improvements or upgrades.",IT infrastructure
+15-1232.00,1290,"Develop training materials and procedures, or train users in the proper use of hardware or software.",IT infrastructure
+15-1232.00,1295,Inspect equipment and read order sheets to prepare for delivery to users.,IT infrastructure
+15-1232.00,1293,"Read trade magazines and technical manuals, or attend conferences and seminars to maintain knowledge of hardware and software.",IT infrastructure
+15-1232.00,1297,"Conduct office automation feasibility studies, including workflow analysis, space design, or cost comparison analysis.",IT infrastructure
+15-1232.00,15204,"Hire, supervise, and direct workers engaged in special project work, problem-solving, monitoring, and installation of data communication equipment and software.",IT infrastructure
+15-1232.00,1296,Modify and customize commercial programs for internal needs.,IT infrastructure
 15-1241.00,18968,Develop disaster recovery plans.,IT infrastructure
 15-1241.00,18971,"Develop or recommend network security measures, such as firewalls, network security audits, or automated security probes.",IT infrastructure
 15-1241.00,18965,Develop and implement solutions for network problems.,IT infrastructure
@@ -69,6 +107,32 @@ soc,task_id,text,family
 15-1241.00,18987,"Visit vendors, attend conferences or training sessions, or study technical journals to keep up with changes in technology.",IT infrastructure
 15-1241.00,18970,Develop or maintain project reporting systems.,IT infrastructure
 15-1241.00,18978,"Maintain or coordinate the maintenance of network peripherals, such as printers.",IT infrastructure
+15-1241.01,16080,"Consult with users, administrators, and engineers to identify business and technical requirements for proposed system modifications or technology purchases.",IT infrastructure
+15-1241.01,16073,"Implement system renovation projects in collaboration with technical staff, engineering consultants, installers, and vendors.",IT infrastructure
+15-1241.01,16058,"Keep abreast of changes in industry practices and emerging telecommunications technology by reviewing current literature, talking with colleagues, participating in educational programs, attending meetings or workshops, or participating in professional organizations or conferences.",IT infrastructure
+15-1241.01,16063,"Review and evaluate requests from engineers, managers, and technicians for system modifications.",IT infrastructure
+15-1241.01,16082,Assess existing facilities' needs for new or modified telecommunications systems.,IT infrastructure
+15-1241.01,16060,"Develop, maintain, or implement telecommunications disaster recovery plans to ensure business continuity.",IT infrastructure
+15-1241.01,16081,"Communicate with telecommunications vendors to obtain pricing and technical specifications for available hardware, software, or services.",IT infrastructure
+15-1241.01,16072,"Inspect sites to determine physical configuration, such as device locations and conduit pathways.",IT infrastructure
+15-1241.01,16078,Document procedures for hardware and software installation and use.,IT infrastructure
+15-1241.01,16083,"Install, or coordinate installation of, new or modified hardware, software, or programming modules of telecommunications systems.",IT infrastructure
+15-1241.01,20366,"Instruct in use of voice, video, and data communications systems.",IT infrastructure
+15-1241.01,16074,"Implement or perform preventive maintenance, backup, or recovery procedures.",IT infrastructure
+15-1241.01,16066,"Prepare purchase requisitions for computer hardware and software, networking and telecommunications equipment, test equipment, cabling, or tools.",IT infrastructure
+15-1241.01,16077,Document technical specifications and operating standards for telecommunications equipment.,IT infrastructure
+15-1241.01,16064,Provide user support by diagnosing network and device problems and implementing technical or procedural solutions.,IT infrastructure
+15-1241.01,16076,"Document user support activity, such as system problems, corrective actions, resolution status, and completed equipment installations.",IT infrastructure
+15-1241.01,16059,Estimate costs for system or component implementation and operation.,IT infrastructure
+15-1241.01,20365,"Order or maintain inventory of telecommunications equipment for customer premises equipment (CPE), facilities, access networks, or backbone networks.",IT infrastructure
+15-1241.01,16079,"Work with personnel and facilities management staff to install, remove, or relocate user connectivity equipment and devices.",IT infrastructure
+15-1241.01,16067,"Use computer-aided design (CAD) software to prepare or evaluate network diagrams, floor plans, or site configurations for existing facilities, renovations, or new systems.",IT infrastructure
+15-1241.01,16065,Prepare system activity and performance reports.,IT infrastructure
+15-1241.01,16075,"Implement controls to provide security for operating systems, software, and data.",IT infrastructure
+15-1241.01,16070,Manage user access to systems and equipment through account management and password administration.,IT infrastructure
+15-1241.01,16061,"Test and evaluate hardware and software to determine efficiency, reliability, or compatibility with existing systems.",IT infrastructure
+15-1241.01,16069,"Monitor and analyze system performance, such as network traffic, security, and capacity.",IT infrastructure
+15-1241.01,16062,Supervise maintenance of telecommunications equipment.,IT infrastructure
 15-1242.00,1299,Modify existing databases and database management systems or direct programmers and analysts to make changes.,Data engineering
 15-1242.00,1301,"Plan, coordinate, and implement security measures to safeguard information in computer files against accidental or unauthorized damage, modification or disclosure.",Data engineering
 15-1242.00,21649,Plan and install upgrades of database management system software to enhance database performance.,Data engineering
@@ -323,6 +387,23 @@ soc,task_id,text,family
 15-1299.06,21803,"Write cyber defense recommendations, reports, or white papers using research or experience.",Information security
 15-1299.06,21804,"Write reports, sign affidavits, or give depositions for legal proceedings.",Information security
 15-1299.06,21805,Write technical summaries to report findings.,Information security
+15-2031.00,20952,Present the results of mathematical modeling and data analysis to management or other end users.,Data science
+15-2031.00,7382,"Define data requirements, and gather and validate information, applying judgment and statistical tests.",Data science
+15-2031.00,7380,"Perform validation and testing of models to ensure adequacy, and reformulate models, as necessary.",Data science
+15-2031.00,7384,Prepare management reports defining and evaluating problems and recommending solutions.,Data science
+15-2031.00,7378,Collaborate with others in the organization to ensure successful implementation of chosen problem solutions.,Data science
+15-2031.00,7377,"Formulate mathematical or simulation models of problems, relating constants and variables, restrictions, alternatives, conflicting objectives, and their numerical parameters.",Data science
+15-2031.00,7387,"Observe the current system in operation, and gather and analyze information about each of the component problems, using a variety of sources.",Data science
+15-2031.00,7379,Analyze information obtained from management to conceptualize and define operational problems.,Data science
+15-2031.00,7383,Study and analyze information about alternative courses of action to determine which plan will offer the best outcomes.,Data science
+15-2031.00,7381,Collaborate with senior managers and decision makers to identify and solve a variety of problems and to clarify management objectives.,Data science
+15-2031.00,7386,Specify manipulative or computational methods to be applied to models.,Data science
+15-2031.00,7388,"Design, conduct, and evaluate experimental operational models in cases where models cannot be developed from existing data.",Data science
+15-2031.00,7389,"Develop and apply time and cost networks to plan, control, and review large projects.",Data science
+15-2031.00,7385,"Break systems into their components, assign numerical values to each component, and examine the mathematical relationships between them.",Data science
+15-2031.00,20953,Educate staff in the use of mathematical models.,Data science
+15-2031.00,7390,"Develop business methods and procedures, including accounting systems, file systems, office systems, logistics systems, and production schedules.",Data science
+15-2031.00,23986,Review research literature.,Data science
 15-2041.00,8956,Analyze and interpret statistical data to identify significant differences in relationships among sources of information.,Data science
 15-2041.00,8958,"Evaluate the statistical methods and procedures used to obtain data to ensure validity, applicability, efficiency, and accuracy.",Data science
 15-2041.00,8953,"Report results of statistical analyses, including information in the form of graphs, charts, and tables.",Data science
@@ -342,6 +423,31 @@ soc,task_id,text,family
 15-2041.00,8967,"Examine theories, such as those of probability and inference, to discover mathematical bases for new or improved methods of obtaining and evaluating numerical data.",Data science
 15-2041.00,8963,Supervise and provide instructions for workers collecting and tabulating data.,Data science
 15-2041.00,21101,Prepare and structure data warehouses for storing data.,Data science
+15-2041.01,16254,"Draw conclusions or make predictions, based on data summaries or statistical analyses.",Data science
+15-2041.01,16265,"Analyze clinical or survey data, using statistical approaches such as longitudinal analysis, mixed-effect modeling, logistic regression analyses, and model-building techniques.",Data science
+15-2041.01,16250,Write detailed analysis plans and descriptions of analyses and findings for research protocols or reports.,Data science
+15-2041.01,16246,Calculate sample size requirements for clinical studies.,Data science
+15-2041.01,16243,"Read current literature, attend meetings or conferences, and talk with colleagues to keep abreast of methodological or conceptual developments in fields such as biostatistics, pharmacology, life sciences, and social sciences.",Data science
+15-2041.01,16258,"Design research studies in collaboration with physicians, life scientists, or other professionals.",Data science
+15-2041.01,16252,Prepare tables and graphs to present clinical data or results.,Data science
+15-2041.01,16249,Write program code to analyze data with statistical analysis software.,Data science
+15-2041.01,16263,Provide biostatistical consultation to clients or colleagues.,Data science
+15-2041.01,16262,Review clinical or other medical research protocols and recommend appropriate statistical analyses.,Data science
+15-2041.01,16257,Develop or implement data analysis algorithms.,Data science
+15-2041.01,16247,"Determine project plans, timelines, or technical objectives for statistical aspects of biological research studies.",Data science
+15-2041.01,16244,"Prepare statistical data for inclusion in reports to data monitoring committees, federal regulatory agencies, managers, or clients.",Data science
+15-2041.01,16251,Plan or direct research studies related to life sciences.,Data science
+15-2041.01,16245,Prepare articles for publication or presentation at professional conferences.,Data science
+15-2041.01,16253,Monitor clinical trials or experiments to ensure adherence to established procedures or to verify the quality of data collected.,Data science
+15-2041.01,16241,Write research proposals or grant applications for submission to external bodies.,Data science
+15-2041.01,16259,Design or maintain databases of biological data.,Data science
+15-2041.01,16260,Collect data through surveys or experimentation.,Data science
+15-2041.01,16264,Apply research or simulation results to extend biological theory or recommend new research projects.,Data science
+15-2041.01,16255,"Develop or use mathematical models to track changes in biological phenomena, such as the spread of infectious diseases.",Data science
+15-2041.01,16248,Assign work to biostatistical assistants or programmers.,Data science
+15-2041.01,16261,"Analyze archival data, such as birth, death, and disease records.",Data science
+15-2041.01,16256,Design surveys to assess health issues.,Data science
+15-2041.01,16242,Teach graduate or continuing education courses or seminars in biostatistics.,Data science
 15-2051.00,21823,"Analyze, manipulate, or process large sets of data using statistical software.",Data science
 15-2051.00,21824,"Apply feature selection algorithms to models predicting outcomes of interest, such as sales, attrition, and healthcare use.",Data science
 15-2051.00,21825,Apply sampling techniques to determine groups to be surveyed or use complete enumeration methods.,Data science
@@ -375,3 +481,24 @@ soc,task_id,text,family
 15-2051.01,16135,"Maintain library of model documents, templates, or other reusable knowledge assets.",Data science
 15-2051.01,16137,Create or review technical design documentation to ensure the accurate development of reporting solutions.,Data science
 15-2051.01,16147,Analyze technology trends to identify markets for future product development or to improve sales of existing products.,Data science
+15-2051.02,16281,"Design and validate clinical databases, including designing or testing logic checks.",Data engineering
+15-2051.02,16284,"Process clinical data, including receipt, entry, verification, or filing of information.",Data engineering
+15-2051.02,16280,"Generate data queries, based on validation checks or errors and omissions identified during data entry, to resolve identified problems.",Data engineering
+15-2051.02,16285,"Develop project-specific data management plans that address areas such as coding, reporting, or transfer of data, database locks, and work flow processes.",Data engineering
+15-2051.02,16279,Monitor work productivity or quality to ensure compliance with standard operating procedures.,Data engineering
+15-2051.02,16268,Prepare appropriate formatting to data sets as requested.,Data engineering
+15-2051.02,16286,"Design forms for receiving, processing, or tracking data.",Data engineering
+15-2051.02,16277,"Prepare data analysis listings and activity, performance, or progress reports.",Data engineering
+15-2051.02,16282,"Confer with end users to define or implement clinical system requirements such as data release formats, delivery schedules, and testing protocols.",Data engineering
+15-2051.02,16278,"Perform quality control audits to ensure accuracy, completeness, or proper usage of clinical systems and data.",Data engineering
+15-2051.02,16283,Analyze clinical data using appropriate statistical tools.,Data engineering
+15-2051.02,16269,"Evaluate processes and technologies, and suggest revisions to increase productivity and efficiency.",Data engineering
+15-2051.02,16270,Develop technical specifications for data management programming and communicate needs to information technology staff.,Data engineering
+15-2051.02,16273,"Write work instruction manuals, data capture guidelines, or standard operating procedures.",Data engineering
+15-2051.02,16274,"Track the flow of work forms, including in-house data flow or electronic forms transfer.",Data engineering
+15-2051.02,16276,Supervise the work of data management project staff.,Data engineering
+15-2051.02,16272,"Contribute to the compilation, organization, and production of protocols, clinical study reports, regulatory submissions, or other controlled documentation.",Data engineering
+15-2051.02,16266,Read technical literature and participate in continuing education or professional associations to maintain awareness of current database technology and best practices.,Data engineering
+15-2051.02,16275,Train staff on technical procedures or software program usage.,Data engineering
+15-2051.02,16271,Develop or select specific software programs for various research scenarios.,Data engineering
+15-2051.02,16267,"Provide support and information to functional areas such as marketing, clinical monitoring, and medical affairs.",Data engineering

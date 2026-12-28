@@ -66,6 +66,145 @@ def respond(r, question, done, previous):
                 "Evidence to keep\n" + lesson(focus)[2],
                 "Interview rehearsal\nExplain how you isolated the cause. What other explanation did your test rule out?",
             )
+    if asks("last answer|my answer|last attempt|recent attempt|review my interview"):
+        attempts = r.get("work", {}).get("attempts", [])
+        if not attempts:
+            return "review", reply(
+                "Interview coaching",
+                "Review an answer in Practice first. Then ask me to review your last answer here.",
+                "Start with a decision in "
+                + base
+                + ". Describe what failed, the change you made and how you tested it.",
+            )
+        a = attempts[0]
+        card = r["cards"][a["index"]]
+        return "review", reply(
+            "Your last practice answer · " + str(a["score"]) + "/100",
+            card["prompt"],
+            "Your opening · " + a["answer"][:220],
+            "Recognised terms · " + joined(a["hits"]),
+            "Try this revision\n"
+            + bullets(
+                [m["tip"] for m in a["marks"] if not m["passed"]][:3]
+                or [
+                    "Check the details against your code and replace vague claims with observable results."
+                ]
+            ),
+            "Follow-up · " + card["follow"],
+        )
+    if projects and asks(
+        r"strongest|best project|which.*project|rank.*project|compare.*project|most relevant project"
+    ):
+
+        def evaluate_project(item):
+            used = skills(item["description"] + " " + " ".join(item["bullets"]))
+            hits = [t for t in r["matched"] if t in used]
+            posted = [t for t in hits if t in r["requested"]]
+            return (len(posted), len(hits)), item, hits
+
+        rows = sorted(
+            (evaluate_project(p) for p in projects), key=lambda x: x[0], reverse=True
+        )
+        score, winner, hits = rows[0]
+        return "project:" + winner["name"], reply(
+            "Project comparison · " + role,
+            (
+                "Start with " + winner["name"] + "."
+                if hits
+                else "I need more project-specific skill evidence to choose a lead example."
+            ),
+            "I prioritised skills named in the posting, then overall role overlap. Ties follow résumé order.",
+            bullets(
+                [
+                    p["name"] + " · " + str(len(h)) + " role matches · " + joined(h)
+                    for _, p, h in rows[:8]
+                ]
+            ),
+            "Supporting line · " + next(iter(winner["bullets"]), winner["description"]),
+            "Add evidence for " + primary + "\n" + lesson(primary)[1],
+            "Rehearse this decision\nWhat did you personally implement, what alternative did you reject, and what test supports your choice?",
+        )
+    if project and asks("architecture|workflow|how.*work|stack|in detail"):
+        stack = skills(project["description"] + " " + " ".join(project["bullets"]))
+
+        def layer(name, tools):
+            return (
+                name
+                + " · "
+                + (", ".join(t for t in stack if t in tools) or "not specified")
+            )
+
+        return "project:" + project["name"], reply(
+            project["name"] + " · Project walkthrough",
+            bullets(project["bullets"]) or project["description"],
+            "Evidence from this project\n"
+            + bullets(
+                [
+                    layer(
+                        "Interface",
+                        [
+                            "React",
+                            "HTML",
+                            "CSS",
+                            "TypeScript",
+                            "JavaScript",
+                            "Tailwind",
+                            "Angular",
+                        ],
+                    ),
+                    layer(
+                        "API",
+                        ["REST", "FastAPI", "Node.js", "Express", "Flask", "Django"],
+                    ),
+                    layer(
+                        "Data",
+                        [
+                            "PostgreSQL",
+                            "SQL",
+                            "MySQL",
+                            "MongoDB",
+                            "FAISS",
+                            "Vector Search",
+                        ],
+                    ),
+                    layer(
+                        "Models and retrieval",
+                        [
+                            "Machine Learning",
+                            "XGBoost",
+                            "Sentence Embeddings",
+                            "RAG",
+                            "LangChain",
+                            "SHAP",
+                        ],
+                    ),
+                ]
+            ),
+            "Explain the workflow\nTrace one user action from input through validation and processing to the returned result. Confirm the actual order in your code.",
+            (
+                "Evaluation idea · Compare the top five retrieved items with human labels, then inspect one incorrect ranking."
+                if "FAISS" in stack or "Vector Search" in stack
+                else "Evaluation idea · Record the response to a valid request and one rejected input. Explain how the interface communicates the error."
+            ),
+            "Next experiment · " + lesson(primary)[1],
+        )
+    if projects and asks("rewrite.*project|improve.*project description"):
+        return "bullet", reply(
+            "Project edits · preserve your evidence",
+            *[
+                item["name"]
+                + "\n"
+                + bullets(
+                    [b.rstrip(".") + "." for b in item["bullets"][:2]]
+                    or [item["description"]]
+                )
+                + "\nAdd your own observation from a test of "
+                + item["name"]
+                + "."
+                for item in projects[:5]
+            ],
+            "Use only measurements you can verify.",
+        )
     comparison = next(
         (name for name in ROLES if name.lower() in q and name != role), None
     )
@@ -79,7 +218,7 @@ def respond(r, question, done, previous):
             f"Portfolio exercise: {lesson((absent or req)[0])[1]}",
             "Create a new analysis with that target to track a separate plan.",
         )
-    if asks("interview|mock|question|rapid fire"):
+    if asks("interview|mock|question|rapid fire") and not asks("days|months|weeks"):
         cards = r.get("cards", [])
         if cards:
             pool = [
@@ -88,6 +227,8 @@ def respond(r, question, done, previous):
                 if (project and project["name"] in c["prompt"])
                 or (topic and topic in c["prompt"])
             ] or cards
+            if asks("company") or (r["company"] and r["company"].lower() in q):
+                pool = [c for c in cards if c["mode"] == "Company"] or pool
             i = sum(t["intent"] == "interview" for t in r.get("chat", [])) % len(pool)
             c = pool[i]
             return "interview", reply(

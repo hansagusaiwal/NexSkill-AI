@@ -96,7 +96,7 @@ def generate(r):
             paragraph(heading + "  /  " + ", ".join(r[key]))
     for note in r.get("related", {}).values():
         paragraph(note)
-    paragraph("Career directions", True)
+    paragraph("Career directions · skill checklist coverage", True)
     for d in r.get("directions", r["families"]):
         paragraph(
             d["name"]
@@ -128,14 +128,13 @@ def generate(r):
     if r.get("portfolio"):
         paragraph("Project evidence", True)
         for item in r["portfolio"]:
-            paragraph(
-                item["name"]
-                + "   /   "
-                + next(iter(item["bullets"]), item["description"])
-            )
+            paragraph(item["name"] + "   /   " + item["description"])
+            for line in item["bullets"][:3]:
+                paragraph("• " + line)
     paragraph("Interview prompts", True)
-    for c in r["cards"][:2]:
-        paragraph("• " + c["prompt"])
+    for mode in dict.fromkeys(card["mode"] for card in r["cards"]):
+        c = next(card for card in r["cards"] if card["mode"] == mode)
+        paragraph(mode + "   /   " + c["prompt"])
     if r["work"]["attempts"]:
         paragraph("Latest review: " + r["work"]["attempts"][0]["feedback"])
     doc.build(story, onFirstPage=page, onLaterPages=page)

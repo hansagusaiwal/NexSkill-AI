@@ -202,6 +202,8 @@ export function Mentor({ r, act }) {
   const prompts = [
     "What should I study today?",
     "90-day placement plan",
+    "Which project is strongest?",
+    "Review my last answer",
     "My projects",
     "My certifications",
     "Improve a bullet",
@@ -223,7 +225,11 @@ export function Mentor({ r, act }) {
         <section className="panel chat">
           <div className="speaker">
             <Orbit /> <strong>Career mentor</strong>
-            <small>Guided coaching · Last 50 turns saved</small>
+            <small>
+              {r.id === "demo"
+                ? "Guest conversation · temporary"
+                : "Guided coaching · Last 50 turns saved"}
+            </small>
           </div>
           <div className="thread" ref={end} aria-live="polite">
             <article>
@@ -408,8 +414,9 @@ export function Practice({ r, act }) {
             </button>
           </div>
           <small>
-            Reviewed answers are saved with this report. Timers are for
-            practice.
+            {r.id === "demo"
+              ? "Guest attempts clear when you leave."
+              : "Reviewed answers are saved with this report."}
           </small>
         </form>
         {current ? (

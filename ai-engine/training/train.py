@@ -5,16 +5,16 @@ from pathlib import Path
 import sklearn
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
+from sklearn.pipeline import make_pipeline, FeatureUnion
 from sklearn.model_selection import cross_val_predict, StratifiedKFold
 from sklearn.metrics import classification_report, confusion_matrix
 
 groups = {
     "Web & interface design": "1254.00 1299.01 1255.00",
-    "Software & QA": "1251.00 1252.00 1253.00",
-    "Data science": "2051.00 2051.01 2041.00",
-    "Data engineering": "1242.00 1243.00 1243.01",
-    "IT infrastructure": "1231.00 1241.00 1244.00",
+    "Software & QA": "1251.00 1252.00 1253.00 1211.00",
+    "Data science": "2051.00 2051.01 2041.00 2041.01 2031.00",
+    "Data engineering": "1242.00 1243.00 1243.01 2051.02",
+    "IT infrastructure": "1231.00 1241.00 1244.00 1241.01 1232.00",
     "Information security": "1212.00 1299.05 1299.06",
 }
 # With an optional O*NET Task Statements TSV, regenerate the selected dataset.
@@ -36,8 +36,12 @@ with open("data/tasks.csv", encoding="utf8") as f:
     rows = list(csv.DictReader(f))
 x = [r["text"] for r in rows]
 y = [r["family"] for r in rows]
-vec = TfidfVectorizer(
+chars = TfidfVectorizer(
     analyzer="char_wb", ngram_range=(3, 4), min_df=2, sublinear_tf=True
+)
+words = TfidfVectorizer(stop_words="english", min_df=2, sublinear_tf=True)
+vec = FeatureUnion(
+    [("chars", chars), ("words", words)], transformer_weights={"words": 0.5}
 )
 clf = LogisticRegression(C=5, class_weight="balanced", max_iter=500)
 pipe = make_pipeline(vec, clf)
@@ -54,14 +58,21 @@ report = dict(
     confusion_matrix=confusion_matrix(y, pred).tolist(),
 )
 Path("models/evaluation.json").write_text(json.dumps(report, indent=2))
+
+
 # Export the fitted transform and linear coefficients as data, no pickle loader needed.
+def export(vector, offset, scale):
+    return {
+        w: [idf, *(scale * clf.coef_[:, offset + i])]
+        for i, (w, idf) in enumerate(zip(vector.get_feature_names_out(), vector.idf_))
+    }
+
+
 weights = dict(
     labels=list(clf.classes_),
     bias=clf.intercept_.tolist(),
-    features={
-        w: [idf, *col]
-        for w, idf, col in zip(vec.get_feature_names_out(), vec.idf_, clf.coef_.T)
-    },
+    features=export(chars, 0, 1),
+    words=export(words, len(chars.vocabulary_), 0.5),
 )
 Path("models/roles.json").write_text(json.dumps(weights))
 

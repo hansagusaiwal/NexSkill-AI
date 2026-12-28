@@ -34,6 +34,19 @@ CONCEPTS = {
         "json",
         "request",
     ],
+    "FastAPI": ["request", "route", "pydantic", "validation", "response", "async"],
+    "JavaScript": ["function", "promise", "event loop", "callback", "async"],
+    "Git": ["commit", "branch", "merge", "conflict", "rebase"],
+    "Node.js": ["event loop", "request", "middleware", "callback", "server"],
+    "MongoDB": ["document", "collection", "index", "query", "schema"],
+    "Machine Learning": [
+        "model",
+        "features",
+        "validation",
+        "precision",
+        "recall",
+        "training",
+    ],
     "React": ["state", "component", "prop", "hook", "render", "effect"],
     "SQL": ["query", "join", "index", "table", "row", "transaction"],
     "Python": ["function", "exception", "list", "dictionary", "module", "class"],
@@ -137,13 +150,13 @@ def evaluate(card, answer):
         "fail|error|mismatch|crash|unreachable|refused|incorrect|wrong|invalid|timeout|could not|couldn.t|broke|missing|unavailable"
     )
     fix = cue(
-        r"fix|resolv|correct|changed?|recover|repair|adjust|rebuild|instead|reconfigur|restart|replace|remap|update"
+        r"\b(?:fix|resolv|correct|chang|recover|repair|adjust|rebuil|instead|reconfigur|restart|replac|remap|updat|handl|validat|reject|retried)"
     )
     action = cue(
         r"\b(build|built|create|wrote|write|implemented|configured|configure|deploy|tested|run|ran|designed|measure|choose|chose|changed|improved|used?|developed)\w*"
     )
     verify = cue(
-        "verif|test|log|check|monitor|measur|benchmark|result|reduced|increased|learned|feedback"
+        r"\b(?:verif|test|log|check|monitor|measur|benchmark|result|reduced|increased|learned|feedback)"
     )
     criteria = [
         (

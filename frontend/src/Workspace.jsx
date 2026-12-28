@@ -114,8 +114,11 @@ export function Upload({ data, act }) {
             </label>
           )}
           <p>
-            Use English text. Your report stores extracted sections on this
-            computer. The original file is discarded.
+            Use English text.{" "}
+            {data.hosted
+              ? "Your file is processed on the server. Extracted sections are stored in your online workspace."
+              : "Extracted sections are stored on this computer."}{" "}
+            The original file is discarded.
           </p>
         </section>
         <section className="panel">
@@ -187,10 +190,16 @@ export function Report({ r, go }) {
         tag={"REPORT " + r.id + " / " + date(r.created)}
         title={r.role + (r.company ? " · " + r.company : "")}
       >
-        <a className="outline noPrint" href={"/api/report/" + r.id + "/pdf"}>
-          <Download size={17} />
-          Download PDF
-        </a>
+        {r.id === "demo" ? (
+          <button className="outline" onClick={() => window.print()}>
+            Print sample
+          </button>
+        ) : (
+          <a className="outline noPrint" href={"/api/report/" + r.id + "/pdf"}>
+            <Download size={17} />
+            Download PDF
+          </a>
+        )}
       </Title>
       {r.version === 3 ? (
         <section className="intro">
@@ -338,6 +347,10 @@ export function Report({ r, go }) {
           </section>
           <section className="panel">
             <h2>Career directions</h2>
+            <p>
+              Percentages show skill mentions on each checklist. Proficiency
+              needs project evidence.
+            </p>
             {r.directions?.map((x) => (
               <div key={x.name} className="direction">
                 <div className="row">

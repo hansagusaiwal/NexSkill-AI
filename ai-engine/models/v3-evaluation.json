@@ -1,0 +1,113 @@
+{
+  "examples": 376,
+  "sklearn": "1.8.0",
+  "classes": [
+    "Data engineering",
+    "Data science",
+    "IT infrastructure",
+    "Information security",
+    "Software & QA",
+    "Web & interface design"
+  ],
+  "metrics": {
+    "Data engineering": {
+      "precision": 0.7592592592592593,
+      "recall": 0.7454545454545455,
+      "f1-score": 0.7522935779816514,
+      "support": 55.0
+    },
+    "Data science": {
+      "precision": 0.8431372549019608,
+      "recall": 0.8269230769230769,
+      "f1-score": 0.8349514563106796,
+      "support": 52.0
+    },
+    "IT infrastructure": {
+      "precision": 0.6623376623376623,
+      "recall": 0.6455696202531646,
+      "f1-score": 0.6538461538461539,
+      "support": 79.0
+    },
+    "Information security": {
+      "precision": 0.7555555555555555,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.7083333333333334,
+      "support": 51.0
+    },
+    "Software & QA": {
+      "precision": 0.5066666666666667,
+      "recall": 0.6031746031746031,
+      "f1-score": 0.5507246376811594,
+      "support": 63.0
+    },
+    "Web & interface design": {
+      "precision": 0.7297297297297297,
+      "recall": 0.7105263157894737,
+      "f1-score": 0.72,
+      "support": 76.0
+    },
+    "accuracy": 0.6941489361702128,
+    "macro avg": {
+      "precision": 0.709447688075139,
+      "recall": 0.6997191380435884,
+      "f1-score": 0.7033581931921629,
+      "support": 376.0
+    },
+    "weighted avg": {
+      "precision": 0.7017017676373122,
+      "recall": 0.6941489361702128,
+      "f1-score": 0.6967769171407057,
+      "support": 376.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      41,
+      3,
+      0,
+      3,
+      7,
+      1
+    ],
+    [
+      3,
+      43,
+      0,
+      0,
+      3,
+      3
+    ],
+    [
+      2,
+      0,
+      51,
+      3,
+      13,
+      10
+    ],
+    [
+      4,
+      3,
+      6,
+      34,
+      4,
+      0
+    ],
+    [
+      2,
+      2,
+      13,
+      2,
+      38,
+      6
+    ],
+    [
+      2,
+      0,
+      7,
+      3,
+      10,
+      54
+    ]
+  ]
+}
